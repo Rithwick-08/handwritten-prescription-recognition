@@ -1,0 +1,21 @@
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Sensitive files
+.env
+*.pem
+*.key
+
+# Temporary files
+*.log
+.ipynb_checkpoints/
+
+# Backups
+backups/
+
+# Raw prescription data
+data/

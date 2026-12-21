@@ -1,0 +1,9 @@
+Flask>=3.0
+matplotlib>=3.8
+numpy>=1.26
+opencv-python>=4.8
+pandas>=2.1
+Pillow>=10.0
+rapidfuzz>=3.6
+torch>=2.2
+transformers>=4.38

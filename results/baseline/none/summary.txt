@@ -1,0 +1,19 @@
+BASELINE  model=microsoft/trocr-base-handwritten  preprocess=none  images=29
+============================================================
+ALL   n=29  CER 2.002 (mean 2.298, median 1.846) | WER 2.133 | CER ignoring case 1.957 | line-matched CER 0.765
+val   n=15  CER 2.086 (mean 2.427, median 2.433) | WER 2.259 | CER ignoring case 2.031 | line-matched CER 0.664
+test  n=14  CER 1.900 (mean 2.161, median 1.694) | WER 1.998 | CER ignoring case 1.869 | line-matched CER 0.889
+
+Notes:
+- CER/WER compare ALL predicted lines (printed text included) with your handwritten-only transcription, so printed
+  header text counts as insertions. This is the strict, honest end-to-end figure.
+- Line-matched CER pairs each of your lines with its closest predicted line. It is optimistic and isolates recognition.
+- [PII] and [?] markers are removed from the references before scoring.
+- Small test sets (about 14 images) are noisy: report the validation and test results together with the spread.
+
+Worst 5 images by CER:
+  rx_038 (val) CER 7.40
+  rx_028 (test) CER 7.06
+  rx_025 (val) CER 4.69
+  rx_126 (test) CER 3.32
+  rx_091 (test) CER 3.16

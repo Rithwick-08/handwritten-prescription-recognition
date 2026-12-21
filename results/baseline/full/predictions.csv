@@ -1,0 +1,399 @@
+image_id,split,line,x,y,w,h,text,conf_mean,conf_min
+rx_003,val,1,60,6,274,22,___________________________________________________,0.6032,0.079
+rx_003,val,2,60,15,30,9,swim,0.0449,0.0
+rx_003,val,3,29,25,92,13,expenses . . Reasons,0.088,0.0
+rx_003,val,4,14,24,310,37,# Aftersize,0.086,0.0
+rx_003,val,5,45,39,61,10,Mississippi,0.0398,0.0
+rx_003,val,6,28,57,172,11,a b c duddlenson's ',0.0631,0.0
+rx_003,val,7,14,64,182,14,distributorfully,0.0224,0.0
+rx_003,val,8,14,74,324,14,a b c d e f g h,0.1338,0.0
+rx_003,val,9,22,80,314,26,Cocaine hydrochlors ( 4,0.227,0.0
+rx_003,val,10,32,102,282,26,"cardiovascular alcoholism , self-of-of-",0.3443,0.0
+rx_003,val,11,27,124,343,28,decline . Sol Vasund ) . And I felt,0.2696,0.0
+rx_003,val,12,19,148,324,14,a b c d e f g h i j k l h i,0.274,0.031
+rx_003,val,13,18,149,41,22,imp.,0.1602,0.0
+rx_003,val,14,14,163,150,48,significantly,0.0415,0.0
+rx_003,val,15,155,192,156,10,frequently,0.0721,0.0
+rx_003,val,16,172,198,226,38,N-Ni-Quadgarman,0.3604,0.0
+rx_003,val,17,8,228,108,18,wigigism for a,0.3284,0.0
+rx_003,val,18,168,232,232,29,was also for many successful success in the successful,0.2091,0.0443
+rx_003,val,19,8,242,130,19,maintaining the,0.1322,0.0
+rx_023,val,1,16,0,115,27,22ndwick,0.1947,0.0
+rx_023,val,2,334,5,17,12,v,0.2504,0.0
+rx_023,val,3,255,28,176,33,gymnasiums in Newark .,0.5636,0.0
+rx_023,val,4,238,56,113,23,participation,0.2349,0.0
+rx_023,val,5,248,79,175,31,peer on your existence,0.3404,0.0
+rx_023,val,6,13,113,43,44,30 ),0.2693,0.0
+rx_023,val,7,254,122,211,46,Headman . It belongs .,0.5329,0.2428
+rx_023,val,8,196,166,35,26,fw.,0.3152,0.0
+rx_023,val,9,206,207,392,44,T'Amissionia issuing as X-Stages,0.2962,0.0
+rx_023,val,10,208,249,409,46,It's parnackenal 500mg. Too a 5 days,0.3197,0.0
+rx_023,val,11,505,311,91,54,argri,0.0927,0.0
+rx_023,val,12,0,797,458,20,a b c Brown's first appearance was a small man and the most successful community and the first,0.1311,0.0125
+rx_025,val,1,26,16,192,16,young,0.0147,0.0
+rx_025,val,2,26,38,286,15,1 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000,0.4037,0.0504
+rx_025,val,3,26,44,348,11,"a b c d e f g htst . It is a new man in the United States ,",0.0802,0.0
+rx_025,val,4,26,51,256,16,The following was the first time of the,0.0103,0.0
+rx_025,val,5,26,63,334,12,a b c d e f g h O. O. O. O. O. O. O.,0.0477,0.0
+rx_025,val,6,26,71,208,17,the federal community,0.0181,0.0
+rx_025,val,7,26,84,316,18,# more more,0.006,0.0
+rx_025,val,8,26,98,330,30,It is available between England's business was . 10 1/27 million,0.0982,0.0
+rx_025,val,9,26,124,342,28,"# Puerto Arabia protection . "" FTC",0.1581,0.0
+rx_025,val,10,26,139,48,13,puff,0.0466,0.0
+rx_025,val,11,26,148,48,19,per,0.0834,0.0
+rx_025,val,12,26,148,344,34,# Excellence for the,0.0281,0.0
+rx_025,val,13,26,163,48,25,per,0.0767,0.0
+rx_025,val,14,26,178,332,20,a successful contract,0.0206,0.0
+rx_025,val,15,62,178,296,20,childhood in the 1920s,0.1319,0.0
+rx_025,val,16,26,194,328,11,a b c d e f g h i j k l h i j k l h,0.3044,0.0438
+rx_025,val,17,26,184,48,28,#,0.0641,0.0
+rx_025,val,18,27,201,334,15,a b c d e f g htledge,0.1833,0.0
+rx_025,val,19,59,194,302,21,DR. Dhaeckens ( ( ad-in. 2 ),0.2862,0.0352
+rx_025,val,20,27,208,44,14,pi,0.0719,0.0
+rx_025,val,21,62,211,310,29,"I think of the Sunflowers , most",0.2103,0.0
+rx_025,val,22,26,229,28,18,#,0.0691,0.0
+rx_025,val,23,50,236,203,12,management,0.0294,0.0
+rx_025,val,24,26,243,48,20,this,0.0815,0.0
+rx_025,val,25,60,244,250,24,big purchases degraded the,0.4045,0.0
+rx_025,val,26,27,259,47,19,fim,0.3442,0.0
+rx_025,val,27,59,264,116,16,underexecuency,0.344,0.0
+rx_025,val,28,205,266,154,13,establishment of the Mississippi .,0.217,0.0326
+rx_025,val,29,325,276,23,9,na,0.2209,0.0
+rx_025,val,30,26,282,48,25,per-,0.0884,0.0
+rx_025,val,31,58,285,76,21,mum-size,0.2423,0.0
+rx_025,val,32,210,292,64,12,anti,0.182,0.0
+rx_025,val,33,307,302,41,8,satisfies,0.3988,0.0
+rx_025,val,34,259,310,35,10,is,0.5842,0.0
+rx_025,val,35,28,314,36,8,lum,0.4609,0.1668
+rx_026,val,1,19,23,230,20,1 000 medical censure,0.0367,0.0
+rx_026,val,2,115,25,226,18,medical center hospital,0.0568,0.0
+rx_026,val,3,19,39,230,26,1 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000,0.4966,0.0
+rx_026,val,4,199,47,58,11,awareness,0.0068,0.0
+rx_026,val,5,354,48,49,11,masses ...,0.0213,0.0
+rx_026,val,6,19,61,215,25,I now-thoughts from,0.0536,0.0
+rx_026,val,7,297,74,75,13,awl .,0.0277,0.0
+rx_026,val,8,19,81,230,14,1 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000,0.6,0.0614
+rx_026,val,9,19,87,369,27,# women-American,0.021,0.0
+rx_026,val,10,298,92,103,24,commissioner,0.1099,0.0
+rx_026,val,11,19,109,352,22,"I'll Serves some . "" I do I",0.3814,0.0902
+rx_026,val,12,125,109,246,22,"Persuszony , "" Izo-",0.4127,0.0
+rx_026,val,13,284,113,87,18,# 1200-,0.2706,0.0
+rx_026,val,14,110,127,187,23,#zongporedoism,0.2143,0.0
+rx_026,val,15,19,127,355,63,# Four of the,0.0437,0.0
+rx_026,val,16,110,146,264,26,""" Famous schools 300-98 . By 100",0.4729,0.0
+rx_026,val,17,127,168,229,21,# Young for the immediate,0.1799,0.0
+rx_026,val,18,19,185,355,50,I was a D themselves in his successful program,0.2573,0.033
+rx_026,val,19,2,230,185,18,# measurement awareness,0.1678,0.0
+rx_026,val,20,280,235,85,11,compensation measures,0.1118,0.0
+rx_026,val,21,1,243,24,13,i,0.1089,0.0
+rx_026,val,22,1,252,24,11,j.,0.1963,0.0
+rx_026,val,23,213,255,48,14,unas,0.2229,0.0
+rx_026,val,24,1,259,72,27,flowers,0.155,0.0
+rx_026,val,25,359,275,38,10,main,0.3773,0.0
+rx_026,val,26,2,281,23,14,1',0.3896,0.1891
+rx_026,val,27,2,290,23,11,1 0,0.4441,0.2592
+rx_026,val,28,1,297,24,14,1 1,0.6023,0.2532
+rx_038,val,1,56,9,1632,72,government has been the first time of the National Government of the United States and the Government of the Government,0.2172,0.0157
+rx_038,val,2,49,64,1583,122,# # # www successcardress was,0.0807,0.0
+rx_038,val,3,579,107,81,76,oz,0.0444,0.0
+rx_038,val,4,1521,102,111,49,000,0.0271,0.0
+rx_038,val,5,245,111,50,104,ff,0.0975,0.0
+rx_038,val,6,1036,134,506,53,nemanisubenas Chandra Bose,0.1846,0.0
+rx_038,val,7,1222,170,320,60,cancer-inspiran .,0.1612,0.0
+rx_038,val,8,47,169,1496,133,# 100,0.0397,0.0
+rx_038,val,9,516,166,206,135,lap,0.0206,0.0
+rx_038,val,10,1057,213,486,47,"A Util of Himadi Memorial Cancer Welfare Trust ,",0.1224,0.0
+rx_038,val,11,181,208,163,88,your,0.0332,0.0
+rx_038,val,12,1171,243,372,55,"3081 Nyaabad Kulkaun , 700 000 , India 1",0.1418,0.0
+rx_038,val,13,0,281,1542,48,100 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000,0.3276,0.0142
+rx_038,val,14,0,311,1542,43,100 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000,0.2231,0.0
+rx_038,val,15,43,338,1499,108,# __ Doctor Description,0.038,0.0
+rx_038,val,16,606,349,662,95,Doctor Prescription #,0.047,0.0
+rx_038,val,17,909,338,633,108,a b c d,0.1151,0.0
+rx_038,val,18,42,429,1503,94,1 . ' ' ' ' ' ',0.0409,0.0
+rx_038,val,19,908,429,637,86,a b c d e f g h.,0.1667,0.0
+rx_038,val,20,287,464,647,54,Pattern Name : Stills Despupia ... . Doctor Name,0.4869,0.1666
+rx_038,val,21,1117,473,179,36,Dr. Soumson Dixon,0.3379,0.0
+rx_038,val,22,286,512,93,36,menni,0.12,0.0
+rx_038,val,23,545,498,996,69,success #,0.0225,0.0
+rx_038,val,24,284,546,50,33,sir,0.1527,0.0
+rx_038,val,25,909,528,633,45,whenever it could appear in the COVID 19,0.4005,0.0284
+rx_038,val,26,782,561,50,37,spe,0.1175,0.0
+rx_038,val,27,1116,556,425,55,establishment of the public,0.034,0.0
+rx_038,val,28,284,578,170,42,misrepresentative,0.1485,0.0
+rx_038,val,29,776,593,764,60,a b 1 Municipal Commission of the United States,0.2154,0.0
+rx_038,val,30,282,646,228,43,necessary assumptions,0.1507,0.0
+rx_038,val,31,644,693,43,40,p,0.0783,0.0
+rx_038,val,32,1518,702,114,42,in the,0.123,0.0
+rx_038,val,33,1029,727,603,54,establishment,0.0861,0.0
+rx_038,val,34,634,716,823,135,Kresm. with Ted Boreux Lup,0.5179,0.1171
+rx_038,val,35,33,804,138,106,j.,0.1028,0.0
+rx_038,val,36,276,830,244,40,Criminal examination,0.1996,0.0
+rx_038,val,37,711,835,736,90,"mind 2nd back . """,0.4536,0.0
+rx_038,val,38,589,908,727,50,a b c d e f g h.,0.3217,0.0578
+rx_038,val,39,290,929,44,56,o,0.0978,0.0
+rx_038,val,40,588,913,119,85,ogre,0.1278,0.0
+rx_038,val,41,818,914,142,107,rrd,0.23,0.0
+rx_038,val,42,274,968,118,61,diagnosis,0.161,0.0
+rx_038,val,43,1046,960,333,107,"TSN , Lesia",0.3202,0.0
+rx_038,val,44,255,1012,297,59,provision,0.1221,0.0
+rx_038,val,45,826,1004,129,48,li,0.0853,0.0
+rx_038,val,46,224,1054,108,88,( 00,0.1255,0.0
+rx_038,val,47,224,1125,374,65,kinetics,0.151,0.0
+rx_038,val,48,559,1117,844,93,NSU : RO BIRD 9 1 Version,0.5908,0.1208
+rx_038,val,49,268,1198,1154,90,"# : PMRC , divisive Duet Ca",0.3832,0.0
+rx_038,val,50,563,1307,162,56,on,0.0888,0.0
+rx_038,val,51,557,1346,183,90,lady,0.1026,0.0
+rx_038,val,52,17,1403,141,102,f.o,0.1452,0.0
+rx_038,val,53,262,1419,513,59,"medicine prescribed : "" """,0.2641,0.0
+rx_038,val,54,190,1500,54,52,p.,0.1634,0.0
+rx_038,val,55,209,1461,1392,144,common . In love Burpty (EDI Basset,0.4329,0.0632
+rx_038,val,56,14,1489,195,158,1 0,0.1104,0.0
+rx_038,val,57,180,1535,270,95,lemmbidus,0.3112,0.0
+rx_038,val,58,189,1577,1111,115,made # 2 . PET CTISON,0.5617,0.0
+rx_038,val,59,196,1633,238,42,p.,0.1202,0.0
+rx_038,val,60,238,1675,597,78,Terry Scott A O.D.,0.4037,0.0
+rx_038,val,61,253,1737,691,72,acrimination . ' ' But I will,0.3307,0.0322
+rx_038,val,62,253,1788,239,40,New Follow up date,0.2715,0.0
+rx_038,val,63,851,1822,108,32,#,0.0758,0.0
+rx_038,val,64,1362,1800,83,95,d,0.11,0.0
+rx_038,val,65,299,1829,302,67,q,0.1515,0.0
+rx_038,val,66,1368,1878,104,39,ha,0.1789,0.0
+rx_038,val,67,1324,1906,324,64,# passengers,0.1427,0.0
+rx_038,val,68,265,1879,359,121,( But this I,0.432,0.0
+rx_038,val,69,1457,1952,182,39,REASONS 0272,0.2672,0.0886
+rx_038,val,70,289,1983,306,63,u,0.1397,0.0
+rx_038,val,71,1168,1978,442,37,as facts . usual unsuccessful precision,0.5496,0.2283
+rx_038,val,72,1136,2008,469,36,other consultants from the United States,0.4884,0.2077
+rx_038,val,73,0,2186,79,192,1,0.0632,0.0
+rx_038,val,74,524,2287,686,53,cancer care at affordable cost,0.3499,0.0
+rx_038,val,75,4,2365,170,29,2nd,0.0325,0.0
+rx_038,val,76,405,2370,371,29,displaystyle f_ n_ n_ n_ n_ n_,0.3075,0.0384
+rx_039,val,1,65,10,119,9,displaystyle in_ 0_ 0_ 0_ 0,0.3667,0.0502
+rx_039,val,2,4,53,174,27,a man . However his father,0.1423,0.0
+rx_039,val,3,6,73,13,22,f.,0.1258,0.0
+rx_039,val,4,6,77,173,18,the environmental system,0.1673,0.0
+rx_039,val,5,28,83,16,12,i,0.0751,0.0
+rx_039,val,6,39,81,87,14,impossible,0.1132,0.0
+rx_039,val,7,44,97,29,13,igni,0.1715,0.0
+rx_039,val,8,86,95,81,19,misrepresent,0.0456,0.0
+rx_039,val,9,86,104,157,8,a b c d e f g h h. In addition you should not understand that the,0.2017,0.029
+rx_039,val,10,26,110,49,19,bogious,0.1278,0.0
+rx_039,val,11,84,109,153,16,unsuccessful legislative,0.0532,0.0
+rx_039,val,12,95,126,147,11,a small point of the,0.0252,0.0
+rx_039,val,13,39,131,36,12,irdxi,0.1086,0.0
+rx_039,val,14,5,126,243,51,a b c d e f g h. It is a small relationship,0.2728,0.0
+rx_051,val,1,113,27,194,57,display summary,0.0799,0.0
+rx_051,val,2,205,74,289,63,carrying one one wellofferies,0.2661,0.0
+rx_051,val,3,323,41,408,123,"apolitical forums ,",0.1343,0.0
+rx_051,val,4,210,143,352,31,In the church parts were always .,0.3476,0.0
+rx_051,val,5,242,167,317,36,had various college ridings .,0.5329,0.0
+rx_051,val,6,157,196,380,42,"He usual challenge I blamed you more . """,0.5861,0.0
+rx_051,val,7,158,231,335,44,"little blackcake , with Paris younger",0.3664,0.0
+rx_051,val,8,133,295,302,31,"men -Sugars 019 , on GreenLive",0.3456,0.0496
+rx_051,val,9,146,319,188,37,aced to develop,0.1716,0.0
+rx_051,val,10,138,346,107,36,sw-of,0.2002,0.0
+rx_051,val,11,115,396,355,45,It is a intense in the middle meals .,0.5175,0.1096
+rx_051,val,12,356,439,98,23,courages .,0.3382,0.0
+rx_051,val,13,299,458,192,36,left evidence in-class,0.3393,0.0
+rx_051,val,14,195,493,167,27,molecular improvement .,0.2314,0.0
+rx_051,val,15,81,504,567,66,saw a large-tips any-dimensional,0.3199,0.0
+rx_051,val,16,43,545,599,63,a man and,0.0899,0.0
+rx_051,val,17,90,590,95,24,investors,0.0907,0.0
+rx_051,val,18,37,608,376,55,"or collaborative officer , promoting",0.1431,0.0
+rx_051,val,19,28,652,263,42,Los Angeles Municipal Congress,0.2416,0.0
+rx_051,val,20,32,690,159,36,# delegation,0.0782,0.0
+rx_051,val,21,3,706,375,84,It is ambiguous to be used in the lowest of the,0.2158,0.0386
+rx_051,val,22,1,777,438,38,# GOP government - employees,0.1157,0.0
+rx_051,val,23,0,808,690,103,Broadcast notice #,0.064,0.0
+rx_051,val,24,0,903,689,46,a b c d e f,0.176,0.0
+rx_056,val,1,132,25,305,24,medical center hospital,0.416,0.0
+rx_056,val,2,16,54,123,16,"soon , about the settlement",0.3062,0.0
+rx_056,val,3,246,55,79,15,obessarenas,0.4545,0.0
+rx_056,val,4,455,54,66,15,masses-off,0.1963,0.0
+rx_056,val,5,36,80,258,29,100-Van-green farm .,0.5016,0.0916
+rx_056,val,6,380,92,32,16,age,0.161,0.0
+rx_056,val,7,60,106,135,14,400,0.0835,0.0
+rx_056,val,8,36,114,306,26,address - Meanwhile because,0.1987,0.0
+rx_056,val,9,381,116,138,23,bare-fledged,0.2392,0.0
+rx_056,val,10,412,136,95,12,jere,0.1117,0.0
+rx_056,val,11,146,142,332,31,Bendis 20mg . . # 120-,0.5721,0.0
+rx_056,val,12,362,144,116,25,# 1200-,0.3427,0.0
+rx_056,val,13,127,168,253,28,""" 20mg/90' 096hrm",0.3802,0.149
+rx_056,val,14,31,177,105,29,noreques .,0.3277,0.0
+rx_056,val,15,127,190,357,62,"Pennsylvania ( 100-Brandee """,0.2419,0.0
+rx_056,val,16,37,219,50,17,methods,0.1241,0.0
+rx_056,val,17,34,243,451,70,was a trumpeter in a separate age,0.3264,0.0705
+rx_056,val,18,68,315,165,15,product selection parameter,0.3329,0.0
+rx_056,val,19,360,315,113,15,observance as Maureen,0.2183,0.0
+rx_056,val,20,268,343,65,17,die-air,0.2962,0.0
+rx_056,val,21,23,370,55,13,#0000000000,0.1706,0.0
+rx_056,val,22,467,368,50,15,massso,0.2385,0.0
+rx_076,val,1,252,0,39,11,is,0.0599,0.0
+rx_076,val,2,5,6,285,51,Metabate loans .,0.3905,0.0
+rx_076,val,3,3,54,278,47,After I me hungledes ...,0.3751,0.0746
+rx_076,val,4,0,99,117,33,if you,0.2619,0.0
+rx_076,val,5,134,92,154,68,g d-O-,0.3801,0.0
+rx_076,val,6,16,131,81,31,over 100 000,0.2094,0.0
+rx_076,val,7,266,149,8,8,1,0.1228,0.0
+rx_085,val,1,1236,13,228,47,can be,0.061,0.0
+rx_085,val,2,31,0,91,110,g,0.0881,0.0
+rx_085,val,3,328,12,480,135,#,0.0445,0.0
+rx_085,val,4,394,56,1162,66,In addition to the most successful government was a successful community in the United States,0.1894,0.0124
+rx_085,val,5,394,104,1053,80,# 000 orderable ; gayenedadospor,0.2585,0.0
+rx_085,val,6,30,154,69,66,y.,0.0534,0.0
+rx_085,val,7,28,203,173,103,if,0.086,0.0
+rx_085,val,8,1393,251,245,39,"fire-cip "" Inclusion",0.2151,0.0
+rx_085,val,9,321,274,560,85,""" "" Rajiv Gandhi Cancer Institute",0.0843,0.0
+rx_085,val,10,287,341,460,57,and Research Centre,0.0496,0.0
+rx_085,val,11,1036,282,605,122,# #,0.0294,0.0
+rx_085,val,12,285,380,584,76,( 0 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000,0.5581,0.0659
+rx_085,val,13,307,437,760,73,# #105.for.91_21051037,0.0802,0.0
+rx_085,val,14,1716,450,125,137,i,0.0119,0.0
+rx_085,val,15,1225,517,404,86,"date ( ( "" """,0.0252,0.0
+rx_085,val,16,265,532,644,85,arena ( 67pm .,0.0242,0.0
+rx_085,val,17,20,288,178,652,#,0.094,0.0
+rx_085,val,18,1718,568,91,78,y,0.1874,0.0
+rx_085,val,19,258,598,794,92,provisions . Mrs. Meehan . Prior it,0.5974,0.1486
+rx_085,val,20,250,672,336,86,Apex Shift,0.1116,0.0
+rx_085,val,21,1176,663,662,87,Doctors Norfolk Newman ( R. W.,0.4867,0.1505
+rx_085,val,22,700,754,444,49,prescription slip,0.3174,0.0
+rx_085,val,23,1721,731,118,131,k,0.1375,0.0
+rx_085,val,24,287,808,70,93,b.,0.1998,0.0
+rx_085,val,25,21,922,107,55,if,0.1954,0.0
+rx_085,val,26,1720,843,115,171,ye,0.1821,0.0
+rx_085,val,27,21,958,102,58,y,0.2352,0.0
+rx_085,val,28,21,998,99,58,if,0.1785,0.0
+rx_085,val,29,498,1000,81,60,ar,0.337,0.0
+rx_085,val,30,1720,1018,112,82,egg,0.2107,0.0
+rx_085,val,31,621,1070,800,143,carcinoma left breast,0.5209,0.0
+rx_085,val,32,1224,1202,382,106,ctymhomo,0.7314,0.4918
+rx_085,val,33,482,1344,169,93,plow .,0.1234,0.0
+rx_085,val,34,518,1485,1119,149,I-Neo-delivery chemotherapy,0.3742,0.0
+rx_085,val,35,727,1571,898,100,a b c d. In the Order of the Order of the Order of the,0.3489,0.0134
+rx_085,val,36,718,1643,724,142,followed by reassessman .,0.298,0.0
+rx_085,val,37,763,1763,793,182,for Surgery # Aug. 27,0.259,0.0
+rx_085,val,38,1750,1893,68,44,prir,0.1637,0.0
+rx_085,val,39,1335,2153,205,76,also,0.081,0.0
+rx_085,val,40,287,2210,1301,181,Please take prior appointment for a,0.2823,0.0
+rx_085,val,41,0,2371,413,43,Massachusetts .,0.0184,0.0
+rx_085,val,42,1672,2309,138,121,100 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000,0.29,0.0623
+rx_089,val,1,124,20,305,25,medical center hospital,0.6283,0.0
+rx_089,val,2,9,48,123,14,"800,000,000",0.2041,0.0
+rx_089,val,3,238,50,78,15,conservanness,0.4573,0.0
+rx_089,val,4,447,51,66,15,masses ...,0.3067,0.0
+rx_089,val,5,94,73,126,15,valuable,0.1823,0.0
+rx_089,val,6,28,82,257,19,non-language-Common,0.6849,0.2432
+rx_089,val,7,371,87,100,17,agr.,0.3403,0.0
+rx_089,val,8,139,98,48,15,rt,0.3323,0.0
+rx_089,val,9,27,109,306,28,women-deservedness ...,0.2147,0.0
+rx_089,val,10,371,111,139,32,our effect,0.0739,0.0
+rx_089,val,11,137,135,333,29,Zerdis 20mg. 04 120-,0.5175,0.0
+rx_089,val,12,352,139,118,25,# 1200-,0.3427,0.0
+rx_089,val,13,118,159,252,30,""" Zomappio , Gibson",0.338,0.0
+rx_089,val,14,22,169,105,29,numerous,0.0609,0.0
+rx_089,val,15,118,184,356,35,""" Fennissdale 300ers , Mr. 100",0.5314,0.1758
+rx_089,val,16,28,209,50,16,aerobics,0.198,0.0
+rx_089,val,17,141,214,309,28,""" Zoning for THE men's",0.61,0.2226
+rx_089,val,18,28,232,446,70,was a tumultuous segregation,0.3231,0.0
+rx_089,val,19,58,303,164,14,producer education permitted,0.316,0.0
+rx_089,val,20,348,304,114,15,dispossessable awareness,0.3076,0.0
+rx_089,val,21,257,331,65,19,deao,0.2487,0.0
+rx_089,val,22,11,357,56,12,xxxsivity .,0.2511,0.0
+rx_089,val,23,454,358,52,14,mass-to,0.2375,0.0
+rx_104,val,1,515,22,247,32,interest in them,0.1138,0.0
+rx_104,val,2,598,47,173,39,qualifier .,0.0328,0.0
+rx_104,val,3,45,79,726,89,# Soloation . .,0.0526,0.0
+rx_104,val,4,714,160,54,26,"ifi ,",0.1244,0.0
+rx_104,val,5,127,179,640,38,ICT Temporal bone-frozen lot-sec .,0.5185,0.0
+rx_104,val,6,127,180,412,46,Act Temporal bone-tension lot-soc-,0.542,0.0899
+rx_104,val,7,219,210,546,46,# Decaded to,0.1169,0.0
+rx_104,val,8,329,211,216,35,Retrieved the,0.3353,0.0
+rx_104,val,9,346,249,386,30,interested material .,0.2811,0.1833
+rx_104,val,10,348,286,137,27,assistestimated,0.5415,0.2611
+rx_104,val,11,4,292,118,90,# Professors,0.5474,0.1593
+rx_104,val,12,650,332,24,14,m,0.3273,0.0
+rx_104,val,13,484,332,190,61,project,0.2842,0.0
+rx_104,val,14,485,385,186,31,kilometers,0.4945,0.0
+rx_104,val,15,485,387,208,47,belonging to,0.3701,0.0
+rx_104,val,16,512,387,230,80,geometrically,0.4926,0.0
+rx_104,val,17,186,424,47,26,is #,0.5409,0.3024
+rx_104,val,18,602,429,141,43,troubling,0.236,0.0
+rx_105,val,1,20,0,486,37,were transferred to,0.1153,0.0
+rx_105,val,2,153,68,352,66,CD #,0.107,0.0
+rx_105,val,3,705,87,182,28,Dr. Roy Kamal Agarwal,0.4882,0.0
+rx_105,val,4,723,110,166,48,man #,0.0812,0.0
+rx_105,val,5,199,122,323,56,#,0.0106,0.0
+rx_105,val,6,125,148,790,50,After the,0.0251,0.0
+rx_105,val,7,279,245,500,38,"To . Whom , it may Concern",0.6225,0.0
+rx_105,val,8,158,307,717,53,"As per ICML guideline , the contact of",0.8922,0.4969
+rx_105,val,9,133,350,728,59,"Consive cases should be put on HOME """,0.531,0.0
+rx_105,val,10,139,399,605,71,ISOLATION even with Mild Symptoms,0.3721,0.0
+rx_105,val,11,140,460,732,48,It is advised that everybody takes these,0.4682,0.0
+rx_105,val,12,119,498,779,62,preventive medication apart from following,0.3259,0.0
+rx_105,val,13,118,551,783,57,"Social Distancing , hand HYQINENP & WEARING",0.6777,0.1361
+rx_105,val,14,118,614,89,41,mask,0.1166,0.0
+rx_105,val,15,134,661,784,91,# Hyseroxychlorosome 400 mg one a week,0.4627,0.0
+rx_105,val,16,140,740,690,57,""" Here Vitamin C one gram angle a day",0.3697,0.0
+rx_105,val,17,139,787,683,68,""" Has since 50 mg. four a story . """,0.5302,0.2276
+rx_105,val,18,230,837,495,63,"in case of fever ... . """,0.414,0.0
+rx_105,val,19,129,891,818,59,"# . Have around April , beginning , sos .",0.4761,0.0673
+rx_105,val,20,0,763,33,468,0 0,0.1156,0.0
+rx_105,val,21,134,940,816,150,#,0.0259,0.0
+rx_105,val,22,100,1080,863,146,#,0.0131,0.0
+rx_105,val,23,471,1159,86,21,presidenco :,0.3536,0.0
+rx_105,val,24,56,1226,282,17,Jump to search,0.1584,0.0
+rx_105,val,25,742,1229,219,67,issue,0.103,0.0
+rx_105,val,26,275,1276,397,19,announcement of the Government of the Parliament which had been,0.1737,0.0238
+rx_124,val,1,0,64,1536,368,# 00,0.1077,0.0
+rx_124,val,2,371,369,400,61,Doctor Prescription,0.4878,0.0
+rx_124,val,3,12,414,1538,162,# # #,0.275,0.0
+rx_124,val,4,12,416,989,115,Professor Reagan,0.118,0.0
+rx_124,val,5,69,462,246,101,epigloyx Name :,0.5696,0.1192
+rx_124,val,6,749,493,270,49,Apper-measure date,0.5158,0.2607
+rx_124,val,7,1180,497,160,77,(002_2021,0.7303,0.1951
+rx_124,val,8,750,529,63,47,jigi,0.3811,0.0
+rx_124,val,9,103,558,1452,89,immediate # Professor : ',0.0346,0.0
+rx_124,val,10,109,629,1454,107,and sometimes were used to increase the,0.0491,0.0
+rx_124,val,11,505,718,1063,95,NBC . .,0.0489,0.0
+rx_124,val,12,119,804,605,128,clinical examination : 1815 (3),0.2064,0.0
+rx_124,val,13,303,911,599,121,( Bone ( Kung lasver ),0.2639,0.0
+rx_124,val,14,130,998,772,100,diagnosis : _________________________________________,0.5081,0.1086
+rx_124,val,15,274,1078,469,100,ableho -D,0.094,0.0
+rx_124,val,16,274,1147,514,63,wrong,0.0321,0.0
+rx_124,val,17,1163,1211,212,138,edu .,0.1754,0.0
+rx_124,val,18,144,1255,570,88,medicineprescribed : Pkw ( -,0.6453,0.3658
+rx_124,val,19,463,1328,352,102,- 6th period,0.1877,0.0
+rx_124,val,20,991,1351,269,83,v. O circ,0.1751,0.0
+rx_124,val,21,1132,1420,127,31,mi,0.143,0.0
+rx_124,val,22,440,1411,504,99,- In Nigeria - alt A,0.4071,0.0
+rx_124,val,23,1033,1443,568,112,OGive G ( PHYDOW,0.4677,0.0
+rx_124,val,24,578,1492,161,76,""" Uzo ,",0.2559,0.0
+rx_124,val,25,1175,1560,181,77,Holzler,0.0523,0.0
+rx_124,val,26,171,1671,664,111,advice prescribed : KWOW DO,0.0834,0.0
+rx_124,val,27,1039,1659,707,117,DRISON 313131 & CBE,0.1183,0.0
+rx_124,val,28,422,1760,343,86,- How - TPS,0.0669,0.0
+rx_124,val,29,1288,1758,459,100,fordez .,0.0414,0.0
+rx_124,val,30,442,1822,357,95,""" Cooper-ups ,",0.0831,0.0
+rx_124,val,31,178,1868,858,134,follow up date : . # 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000,0.445,0.0185
+rx_124,val,32,178,1884,1485,357,# #,0.0113,0.0
+rx_124,val,33,1279,2223,76,50,poor,0.0678,0.0
+rx_124,val,34,538,2305,1238,174,a b c d e f g h. In command of a cross time in the world of the,0.2067,0.0212
+rx_124,val,35,844,2385,439,74,two consumer # CLOSED,0.1059,0.0
+rx_127,val,1,8,6,102,8,displaystyle _ 0_ 0_ 0_ 0_ 0_ 0 0 0,0.421,0.0144
+rx_127,val,2,8,16,158,13,a b c d e f. It was a successful commercial community,0.1101,0.0
+rx_127,val,3,8,30,170,20,"successive , fussable in",0.0732,0.0
+rx_127,val,4,124,51,53,13,impressed,0.0684,0.0
+rx_127,val,5,21,76,21,24,be,0.1027,0.0
+rx_127,val,6,138,80,24,13,won,0.1058,0.0
+rx_127,val,7,68,87,73,19,etycosti,0.1982,0.0
+rx_127,val,8,130,91,35,14,", i",0.0882,0.0
+rx_127,val,9,88,104,39,29,strys,0.6166,0.4294
+rx_127,val,10,48,128,116,33,identification,0.2856,0.0
+rx_127,val,11,32,156,8,10,l,0.2569,0.0
+rx_127,val,12,9,164,40,15,allm,0.6028,0.0
+rx_127,val,13,76,163,91,23,economic quality,0.4106,0.0
+rx_127,val,14,9,177,34,16,jamin,0.4168,0.0
+rx_127,val,15,9,187,169,26,intellitions,0.4584,0.1023
+rx_127,val,16,9,211,169,11,successful education,0.276,0.0
+rx_127,val,17,9,221,107,17,undeivativeism,0.6348,0.4003

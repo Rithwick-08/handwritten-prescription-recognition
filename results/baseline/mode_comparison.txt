@@ -1,0 +1,20 @@
+MODE COMPARISON against 'none' (negative difference = better)
+================================================================
+
+enhance  (15 images in common)
+  line-matched CER (recognition)   better on 3, worse on 11, same on 1 | mean diff +0.042 (95% interval +0.012 to +0.079) -> clearly worse
+  strict CER (whole page)          better on 7, worse on 8, same on 0 | mean diff +0.042 (95% interval -0.631 to +0.763) -> no clear difference
+  strict WER                       better on 8, worse on 7, same on 0 | mean diff +0.177 (95% interval -0.754 to +1.160) -> no clear difference
+
+full  (15 images in common)
+  line-matched CER (recognition)   better on 3, worse on 11, same on 1 | mean diff +0.024 (95% interval -0.029 to +0.075) -> no clear difference
+  strict CER (whole page)          better on 7, worse on 8, same on 0 | mean diff +0.134 (95% interval -0.407 to +0.761) -> no clear difference
+  strict WER                       better on 8, worse on 7, same on 0 | mean diff +0.275 (95% interval -0.474 to +1.185) -> no clear difference
+
+threshold  (15 images in common)
+  line-matched CER (recognition)   better on 4, worse on 11, same on 0 | mean diff +0.032 (95% interval -0.004 to +0.064) -> no clear difference
+  strict CER (whole page)          better on 5, worse on 10, same on 0 | mean diff +1.198 (95% interval +0.260 to +2.343) -> clearly worse
+  strict WER                       better on 4, worse on 11, same on 0 | mean diff +2.104 (95% interval +0.377 to +4.342) -> clearly worse
+
+Keep a preprocessing mode only if it is 'clearly better' on line-matched CER and does not hurt WER.
+With about 15 images most differences will be 'no clear difference'; that is a valid finding.

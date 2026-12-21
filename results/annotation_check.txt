@@ -1,0 +1,132 @@
+ANNOTATION CHECK
+============================================================
+Images in split: 95
+Status counts: done=95  unreadable=0  todo=0  no row yet=0
+  val   done 15/15
+  test  done 14/14
+  train done 66/66
+
+TRANSCRIPTION CHECKS
+  rx_002: possible phone/ID number in text, replace with [PII]
+  rx_017: possible phone/ID number in text, replace with [PII]
+  rx_030: possible phone/ID number in text, replace with [PII]
+  rx_042: possible phone/ID number in text, replace with [PII]
+  rx_045: possible phone/ID number in text, replace with [PII]
+  rx_046: possible phone/ID number in text, replace with [PII]
+  rx_053: possible phone/ID number in text, replace with [PII]
+  rx_058: possible phone/ID number in text, replace with [PII]
+  rx_065: possible phone/ID number in text, replace with [PII]
+  rx_075: possible phone/ID number in text, replace with [PII]
+  rx_082: possible phone/ID number in text, replace with [PII]
+  rx_085: possible phone/ID number in text, replace with [PII]
+  rx_098: possible phone/ID number in text, replace with [PII]
+  rx_103: possible phone/ID number in text, replace with [PII]
+  rx_112: possible phone/ID number in text, replace with [PII]
+  rx_113: possible phone/ID number in text, replace with [PII]
+
+FIELD CHECKS
+  rx_002: row 1 frequency '1 - 0 - 1' not found in the transcription
+  rx_002: row 2 frequency '1 - 0 - 1' not found in the transcription
+  rx_002: row 4 frequency '1 - 0 - 1' not found in the transcription
+  rx_003: done but no field rows (fine if the image has no medicine lines)
+  rx_007: row 1 frequency 'TID' not found in the transcription
+  rx_007: row 2 frequency 'TID' not found in the transcription
+  rx_007: row 3 frequency 'TID' not found in the transcription
+  rx_009: row 1 medicine 'Syp. Sumol DS' not found in the transcription
+  rx_009: row 1 frequency '4 hrly (SOS)' not found in the transcription
+  rx_009: row 1 duration '3 days' not found in the transcription
+  rx_009: row 2 medicine 'Syp Mucolite LS' not found in the transcription
+  rx_009: row 2 frequency 'tds' not found in the transcription
+  rx_009: row 2 duration '3 days' not found in the transcription
+  rx_009: row 3 medicine 'Tab. Meftal-P' not found in the transcription
+  rx_009: row 3 dosage '1 tab' not found in the transcription
+  rx_009: row 3 frequency 'SOS' not found in the transcription
+  rx_009: row 3 duration '3 days' not found in the transcription
+  rx_011: row 1 duration '3 days' not found in the transcription
+  rx_011: row 2 duration '3 days' not found in the transcription
+  rx_011: row 3 duration '3 days' not found in the transcription
+  rx_015: row 1 dosage '40mg' not found in the transcription
+  rx_017: row 1 duration '5 days' not found in the transcription
+  rx_017: row 2 duration '5 days' not found in the transcription
+  rx_017: row 3 duration '5 days' not found in the transcription
+  rx_020: row 1 dosage '25mg' not found in the transcription
+  rx_023: row 1 frequency 'BD(Twice a day)' not found in the transcription
+  rx_023: row 2 frequency 'TDS(Three times a day)' not found in the transcription
+  rx_025: row 4 frequency 'Twice daily' not found in the transcription
+  rx_025: row 4 duration '12 days' not found in the transcription
+  rx_026: row 1 frequency 'P.O. Q6hrs (or Q6hrs / Every 6 hours' not found in the transcription
+  rx_026: row 3 frequency 'SQ QAM (or SQ every morning)' not found in the transcription
+  rx_029: row 1 dosage '15ml' not found in the transcription
+  rx_029: row 2 dosage '120ml' not found in the transcription
+  rx_030: row 1 duration '5 days' not found in the transcription
+  rx_030: row 2 duration '5 days' not found in the transcription
+  rx_030: row 3 duration '5 days' not found in the transcription
+  rx_034: row 1 duration '5 days' not found in the transcription
+  rx_034: row 2 duration '5 days' not found in the transcription
+  rx_036: row 2 frequency 'BD (Twice daily)' not found in the transcription
+  rx_036: row 3 frequency 'BD (Twice daily)' not found in the transcription
+  rx_036: row 4 frequency 'OD (Once daily)' not found in the transcription
+  rx_036: row 5 frequency 'BD (Twice daily)' not found in the transcription
+  rx_036: row 6 frequency 'OD (Once daily)' not found in the transcription
+  rx_036: row 7 frequency 'OD (Once daily)' not found in the transcription
+  rx_036: row 8 frequency 'OD (Once daily)' not found in the transcription
+  rx_036: row 9 frequency 'OD (Once daily)' not found in the transcription
+  rx_038: done but no field rows (fine if the image has no medicine lines)
+  rx_039: done but no field rows (fine if the image has no medicine lines)
+  rx_041: row 1 frequency '3 dd (3 times daily)' not found in the transcription
+  rx_045: row 1 frequency '/2 - 1/2 (Twice daily)' not found in the transcription
+  rx_045: row 3 frequency '7 - 7 - 7 (Thrice daily)' not found in the transcription
+  rx_045: row 4 frequency '6 - 6 - 6 (Thrice daily)' not found in the transcription
+  rx_045: row 5 frequency '10 - 10 - 10 (Thrice daily)' not found in the transcription
+  rx_047: row 1 dosage '25mg' not found in the transcription
+  rx_048: row 1 duration '1 day (or x 1)' not found in the transcription
+  rx_048: row 3 frequency 'q4h (Every 4 hours)' not found in the transcription
+  rx_051: done but no field rows (fine if the image has no medicine lines)
+  rx_053: row 1 frequency '1 - 0 - 1 (Twice daily)' not found in the transcription
+  rx_053: row 1 duration '2 weeks' not found in the transcription
+  rx_053: row 2 duration '3 weeks' not found in the transcription
+  rx_054: row 1 frequency 'Take 1 po QD (Once daily)' not found in the transcription
+  rx_057: row 1 frequency '1 dd (Once daily)' not found in the transcription
+  rx_060: row 2 dosage '70mg' not found in the transcription
+  rx_062: row 3 frequency '1/2 x 2 (Twice daily)' not found in the transcription
+  rx_062: row 4 duration '1 month' not found in the transcription
+  rx_063: row 1 frequency '1-0-1 (Twice daily)' not found in the transcription
+  rx_063: row 1 duration '30 (30 days/capsules' not found in the transcription
+  rx_067: row 2 frequency '0 — 0 — 1 (Once daily / Night)' not found in the transcription
+  rx_072: row 1 frequency '1-0-1' not found in the transcription
+  rx_072: row 2 frequency '0 + 0 + 1' not found in the transcription
+  rx_072: row 3 frequency '1 + 0 + 1' not found in the transcription
+  rx_072: row 4 frequency '0 + 1 + 0' not found in the transcription
+  rx_072: row 5 frequency '1 + 0 + 1' not found in the transcription
+  rx_072: row 6 frequency '1 + 0 + 1' not found in the transcription
+  rx_072: row 7 frequency '0 + 1 + 0' not found in the transcription
+  rx_072: row 8 frequency '1 + 0 + 1' not found in the transcription
+  rx_073: row 1 dosage '4 ml' not found in the transcription
+  rx_073: row 2 duration '3 days' not found in the transcription
+  rx_073: row 3 duration '5 days' not found in the transcription
+  rx_073: row 4 duration '3 days' not found in the transcription
+  rx_076: row 1 frequency '3 tablets PO daily' not found in the transcription
+  rx_077: row 2 dosage '10mg' not found in the transcription
+  rx_083: row 1 dosage '50mg' not found in the transcription
+  rx_085: done but no field rows (fine if the image has no medicine lines)
+  rx_086: row 1 dosage '3 ss' not found in the transcription
+  rx_086: row 3 dosage '3 i' not found in the transcription
+  rx_086: row 4 dosage '3 ii' not found in the transcription
+  rx_090: row 2 dosage '10mg' not found in the transcription
+  rx_091: done but no field rows (fine if the image has no medicine lines)
+  rx_095: done but no field rows (fine if the image has no medicine lines)
+  rx_102: done but no field rows (fine if the image has no medicine lines)
+  rx_104: done but no field rows (fine if the image has no medicine lines)
+  rx_111: row 5 duration '5 days' not found in the transcription
+  rx_111: row 6 duration '5 days' not found in the transcription
+  rx_118: row 1 frequency 'M - N (Morning - Night)' not found in the transcription
+  rx_118: row 2 frequency 'M - N (Morning - Night)' not found in the transcription
+  rx_120: row 1 dosage '3 XXXII (or 3 i)' not found in the transcription
+  rx_122: row 4 dosage '4 mg' not found in the transcription
+  rx_126: row 1 frequency 'tid (or 3 times daily)' not found in the transcription
+
+OVERVIEW
+  done images: 95 | transcribed lines: 1030 | characters: 16987
+  medicine rows in fields.csv: 235
+
+106 item(s) above to look at (the 'done but no field rows' notes are only hints).
