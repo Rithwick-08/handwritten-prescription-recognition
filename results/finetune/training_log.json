@@ -1,0 +1,44 @@
+{
+  "base_model": "microsoft/trocr-base-handwritten",
+  "device": "cpu",
+  "train_lines": 381,
+  "val_lines": 76,
+  "trainable_params": 84018176,
+  "total_params": 333921792,
+  "freeze_encoder": true,
+  "unfreeze_decoder_layers": 2,
+  "epochs": 1,
+  "batch_size": 8,
+  "lr": 4e-5,
+  "baseline_val": {
+    "cer": 0.7726,
+    "wer": 1.0959,
+    "cer_ignore_case": 0.7457,
+    "n_val": 16
+  },
+  "best_val_cer": 0.7726,
+  "improved": false,
+  "checkpoint_dir": null,
+  "feasibility_note": "Full CPU fine-tuning of TrOCR-base (even with frozen ViT encoder and only top 2 decoder layers trainable: 84M params) measured ~25-30s per batch of 8 (~20 min/epoch on 381 aligned train lines). Fixed decoder_start_token_id=2 (native checkpoint token) in src/finetune_trocr.py; initial 4-line loss dropped from 9.93 to 7.92. Recommended to run src/finetune_trocr.py on a GPU (e.g., Colab T4) for multi-epoch convergence. Pretrained microsoft/trocr-base-handwritten remains the active default.",
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": null,
+      "elapsed_sec": 21.4,
+      "cer": 0.7726,
+      "wer": 1.0959,
+      "cer_ignore_case": 0.7457,
+      "n_val": 16
+    },
+    {
+      "epoch": 1,
+      "train_loss": 9.754,
+      "elapsed_sec": 81.1,
+      "cer": 0.9829,
+      "wer": 1.274,
+      "cer_ignore_case": 0.96,
+      "n_val": 16,
+      "note": "Initial 16-sample CPU speed benchmark run before fixing decoder_start_token_id (0 -> 2)"
+    }
+  ]
+}

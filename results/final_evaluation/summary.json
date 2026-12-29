@@ -1,0 +1,123 @@
+{
+  "segmentation": {
+    "n_val": 15,
+    "ref_total_lines": 145,
+    "v1_total_boxes": 398,
+    "v2_total_boxes": 185,
+    "v1_ratio": 2.74,
+    "v2_ratio": 1.28,
+    "v1_tiny_boxes": 106,
+    "v2_tiny_boxes": 22,
+    "v2_to_v1_reduction_pct": 53.5
+  },
+  "ocr_v2_vs_v1": {
+    "n_val": 15,
+    "v1_strict_cer": 2.0859,
+    "v2_strict_cer": 0.9305,
+    "v1_strict_wer": 2.2593,
+    "v2_strict_wer": 1.1085,
+    "v1_lm_cer": 0.6643,
+    "v2_lm_cer": 0.7825,
+    "v2_lm_wer": 0.9898,
+    "v1_mean_conf": 0.5391,
+    "v2_mean_conf": 0.519,
+    "v2_char_accuracy_lm": 0.2175
+  },
+  "nlp_clean": {
+    "n_images": 95,
+    "tp": 212,
+    "fp": 43,
+    "fn": 23,
+    "medicine_precision": 0.8314,
+    "medicine_recall": 0.9021,
+    "medicine_f1": 0.8653,
+    "dosage_accuracy": 0.6012,
+    "frequency_accuracy": 0.6178,
+    "duration_accuracy": 0.6867,
+    "mean_completeness": 58.92
+  },
+  "nlp_clean_val_test": {
+    "n_images": 29,
+    "tp": 56,
+    "fp": 14,
+    "fn": 11,
+    "medicine_precision": 0.8,
+    "medicine_recall": 0.8358,
+    "medicine_f1": 0.8175,
+    "dosage_accuracy": 0.7111,
+    "frequency_accuracy": 0.7692,
+    "duration_accuracy": 0.85,
+    "mean_completeness": 60.12
+  },
+  "nlp_ocr_v2": {
+    "n_images": 15,
+    "tp": 5,
+    "fp": 1,
+    "fn": 24,
+    "medicine_precision": 0.8333,
+    "medicine_recall": 0.1724,
+    "medicine_f1": 0.2857,
+    "dosage_accuracy": 0.4,
+    "frequency_accuracy": 0.2,
+    "duration_accuracy": 0.5,
+    "mean_completeness": 13.73
+  },
+  "nlp_ocr_v1_val_test": {
+    "n_images": 29,
+    "tp": 14,
+    "fp": 13,
+    "fn": 53,
+    "medicine_precision": 0.5185,
+    "medicine_recall": 0.209,
+    "medicine_f1": 0.2979,
+    "dosage_accuracy": 0.4,
+    "frequency_accuracy": 0.2308,
+    "duration_accuracy": 0.8571,
+    "mean_completeness": 19.77
+  },
+  "db_verification": {
+    "db_medicine_count": 146,
+    "total_records": 235,
+    "verified": 220,
+    "needs_review": 11,
+    "unverified": 4,
+    "verified_pct": 93.6,
+    "verified_or_review_pct": 98.3,
+    "by_split": {
+      "train": {
+        "total": 168,
+        "VERIFIED": 165,
+        "NEEDS_REVIEW": 3,
+        "UNVERIFIED": 0,
+        "verified_pct": 98.2,
+        "verified_or_review_pct": 100.0
+      },
+      "val": {
+        "total": 29,
+        "VERIFIED": 25,
+        "NEEDS_REVIEW": 2,
+        "UNVERIFIED": 2,
+        "verified_pct": 86.2,
+        "verified_or_review_pct": 93.1
+      },
+      "test": {
+        "total": 38,
+        "VERIFIED": 30,
+        "NEEDS_REVIEW": 6,
+        "UNVERIFIED": 2,
+        "verified_pct": 78.9,
+        "verified_or_review_pct": 94.7
+      }
+    }
+  },
+  "confidence_flagging": {
+    "total_lines": 185,
+    "flagged_low_conf_lines": 126,
+    "flagged_pct": 68.1,
+    "conf_cer_correlation": -0.5331
+  },
+  "completeness": {
+    "mean_score_clean": 58.92,
+    "mean_score_ocr_v2_val": 13.73
+  }
+}

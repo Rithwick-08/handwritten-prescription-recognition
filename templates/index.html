@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}Upload Prescription — RxVerify{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:20px;">
+  <h1 style="margin:0 0 6px; font-size:1.55rem; letter-spacing:-0.02em;">Intelligent Handwritten Prescription Recognition &amp; Verification</h1>
+  <p class="muted" style="margin:0;">Upload a prescription image to segment handwritten lines, recognize text with TrOCR, extract structured medicine details, verify against the medicine database, and flag uncertain entries for manual review.</p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-val">{{ stats.medicines_count }}</div>
+    <div class="stat-label">Medicines in Custom DB</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-val">{{ stats.prescriptions_count }}</div>
+    <div class="stat-label">Processed Prescriptions</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-val">v2</div>
+    <div class="stat-label">Default Line Segmentation</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-val" style="font-size:1.15rem; padding-top:6px;">
+      {% if stats.models.finetuned_available %}TrOCR Fine-Tuned{% else %}TrOCR Base{% endif %}
+    </div>
+    <div class="stat-label">Active OCR Engine</div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">Upload Prescription Image</h2>
+      <span class="badge badge-teal">End-to-End Pipeline</span>
+    </div>
+
+    <form id="uploadForm" action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+      <div class="dropzone" id="dropzone">
+        <input type="file" name="file" id="fileInput" accept=".png,.jpg,.jpeg,.bmp,.webp,.tif,.tiff">
+        <div class="dropzone-icon">⬆</div>
+        <div style="font-weight:700; font-size:1.02rem;" id="fileLabel">Click to browse or drop a prescription image</div>
+        <div class="muted small" style="margin-top:4px;">Supports JPG, PNG, WEBP, BMP, TIFF (up to 16 MB)</div>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label class="field-label" for="preprocess_mode">Preprocessing Mode</label>
+          <select name="preprocess_mode" id="preprocess_mode">
+            <option value="none" selected>Grayscale (Recommended)</option>
+            <option value="enhance">Enhance (Flatten + Denoise + CLAHE)</option>
+            <option value="full">Full (Enhance + Deskew)</option>
+            <option value="threshold">Threshold (Experimental)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="seg_version">Line Segmentation</label>
+          <select name="seg_version" id="seg_version">
+            <option value="v2" selected>v2 — Improved (Recommended)</option>
+            <option value="v1">v1 — Original Baseline</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="model_choice">OCR Model</label>
+          <select name="model_choice" id="model_choice">
+            <option value="auto" selected>Auto (Best Available)</option>
+            <option value="pretrained">TrOCR Base Handwritten</option>
+            {% if stats.models.finetuned_available %}
+              <option value="finetuned">TrOCR Fine-Tuned</option>
+            {% endif %}
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg">Analyze &amp; Verify Prescription</button>
+    </form>
+  </div>
+
+  <div>
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Try a Sample Prescription</h2>
+      </div>
+      <p class="muted small" style="margin-top:0;">Run the live pipeline directly on sample images from the project dataset.</p>
+      <div class="sample-list">
+        {% for s in samples %}
+          <form action="{{ url_for('upload') }}" method="post" class="sample-form">
+            <input type="hidden" name="sample_image" value="{{ s.filename }}">
+            <input type="hidden" name="preprocess_mode" value="none">
+            <input type="hidden" name="seg_version" value="v2">
+            <input type="hidden" name="model_choice" value="auto">
+            <button type="submit" class="sample-btn">
+              <span>{{ s.label }}</span>
+              <span class="badge badge-teal">Run →</span>
+            </button>
+          </form>
+        {% else %}
+          <p class="muted small">No sample images found in <code>data/images/</code>.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title" style="margin-bottom:10px;">Pipeline Modules</h2>
+      <ol class="small muted" style="margin:0; padding-left:18px; line-height:1.8;">
+        <li><strong>Preprocessing:</strong> EXIF fix, grayscale, shadow flattening, CLAHE &amp; deskew</li>
+        <li><strong>Segmentation (v2):</strong> Relative-scale line detection with border &amp; speck suppression</li>
+        <li><strong>OCR:</strong> Pretrained TrOCR with per-line token probability confidence</li>
+        <li><strong>NLP Extraction:</strong> Medicine name, dosage, frequency &amp; duration parsing</li>
+        <li><strong>DB Verification:</strong> RapidFuzz + OCR-confusion matching against SQLite database</li>
+        <li><strong>Safety Review:</strong> Confidence flagging, completeness score &amp; manual correction</li>
+      </ol>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const dropzone = document.getElementById('dropzone');
+  const fileInput = document.getElementById('fileInput');
+  const fileLabel = document.getElementById('fileLabel');
+  const overlay = document.getElementById('loadingOverlay');
+
+  dropzone.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files.length) {
+      fileLabel.textContent = 'Selected: ' + fileInput.files[0].name;
+    }
+  });
+  ['dragover', 'dragenter'].forEach(ev => dropzone.addEventListener(ev, e => {
+    e.preventDefault();
+    dropzone.classList.add('dragover');
+  }));
+  ['dragleave', 'drop'].forEach(ev => dropzone.addEventListener(ev, e => {
+    e.preventDefault();
+    dropzone.classList.remove('dragover');
+  }));
+  dropzone.addEventListener('drop', e => {
+    if (e.dataTransfer.files.length) {
+      fileInput.files = e.dataTransfer.files;
+      fileLabel.textContent = 'Selected: ' + e.dataTransfer.files[0].name;
+    }
+  });
+
+  document.getElementById('uploadForm').addEventListener('submit', e => {
+    if (!fileInput.files.length) return;
+    overlay.classList.add('show');
+  });
+  document.querySelectorAll('.sample-form').forEach(f => {
+    f.addEventListener('submit', () => overlay.classList.add('show'));
+  });
+</script>
+{% endblock %}

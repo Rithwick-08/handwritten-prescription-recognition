@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Evaluation Dashboard — RxVerify{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:18px;">
+  <h1 style="margin:0 0 4px; font-size:1.45rem;">System Evaluation &amp; Metrics Dashboard</h1>
+  <div class="muted small">Live metrics loaded from <code>results/</code> produced during validation and final testing.</div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-val">{{ db_count }}</div>
+    <div class="stat-label">Medicines in SQLite DB</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-val">{{ eval_data.segmentation.v2_to_v1_reduction_pct if eval_data.segmentation else '—' }}%</div>
+    <div class="stat-label">Line Over-Seg Reduction (v2)</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-val">{{ '%.1f'|format(eval_data.nlp_clean.medicine_f1 * 100) if eval_data.nlp_clean else '—' }}%</div>
+    <div class="stat-label">NLP Med F1 (Transcriptions)</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-val">{{ '%.1f'|format(eval_data.db_verification.verified_or_review_pct) if eval_data.db_verification else '—' }}%</div>
+    <div class="stat-label">DB Match Coverage (Ground Truth)</div>
+  </div>
+</div>
+
+{% if eval_data.segmentation %}
+<div class="card">
+  <h2 class="card-title" style="margin-bottom:10px;">1. Text-Line Segmentation Comparison (Validation Set, n={{ eval_data.segmentation.n_val }})</h2>
+  <table>
+    <thead><tr><th>Metric</th><th>v1 (Baseline)</th><th>v2 (Improved)</th><th>Reference</th></tr></thead>
+    <tbody>
+      <tr><td>Total Detected Line Boxes</td><td>{{ eval_data.segmentation.v1_total_boxes }}</td><td><strong>{{ eval_data.segmentation.v2_total_boxes }}</strong></td><td>{{ eval_data.segmentation.ref_total_lines }}</td></tr>
+      <tr><td>Boxes / Ref Line Ratio</td><td>{{ eval_data.segmentation.v1_ratio }}×</td><td><strong>{{ eval_data.segmentation.v2_ratio }}×</strong></td><td>1.00× ideal</td></tr>
+      <tr><td>Tiny Noise Boxes (&lt;60px or &lt;18px)</td><td>{{ eval_data.segmentation.v1_tiny_boxes }}</td><td><strong>{{ eval_data.segmentation.v2_tiny_boxes }}</strong></td><td>0 ideal</td></tr>
+      {% if eval_data.ocr_v2_vs_v1 %}
+        <tr><td>Strict CER (Whole Page)</td><td>{{ eval_data.ocr_v2_vs_v1.v1_strict_cer }}</td><td><strong>{{ eval_data.ocr_v2_vs_v1.v2_strict_cer }}</strong></td><td>Lower is better</td></tr>
+        <tr><td>Strict WER (Whole Page)</td><td>{{ eval_data.ocr_v2_vs_v1.v1_strict_wer }}</td><td><strong>{{ eval_data.ocr_v2_vs_v1.v2_strict_wer }}</strong></td><td>Lower is better</td></tr>
+        <tr><td>Line-Matched CER (Recognition)</td><td>{{ eval_data.ocr_v2_vs_v1.v1_lm_cer }}</td><td><strong>{{ eval_data.ocr_v2_vs_v1.v2_lm_cer }}</strong></td><td>Lower is better</td></tr>
+        <tr><td>Mean OCR Confidence</td><td>{{ eval_data.ocr_v2_vs_v1.v1_mean_conf }}</td><td><strong>{{ eval_data.ocr_v2_vs_v1.v2_mean_conf }}</strong></td><td>Higher is better</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+{% if eval_data.nlp_clean %}
+<div class="card">
+  <h2 class="card-title" style="margin-bottom:10px;">2. NLP Information Extraction Performance</h2>
+  <table>
+    <thead><tr><th>Input Source</th><th>Med Precision</th><th>Med Recall</th><th>Med F1</th><th>Dosage Accuracy</th><th>Freq Accuracy</th><th>Duration Accuracy</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Clean Handwritten Transcriptions</strong> (isolates NLP)</td>
+        <td>{{ '%.3f'|format(eval_data.nlp_clean.medicine_precision) }}</td>
+        <td>{{ '%.3f'|format(eval_data.nlp_clean.medicine_recall) }}</td>
+        <td><strong>{{ '%.3f'|format(eval_data.nlp_clean.medicine_f1) }}</strong></td>
+        <td>{{ '%.3f'|format(eval_data.nlp_clean.dosage_accuracy) }}</td>
+        <td>{{ '%.3f'|format(eval_data.nlp_clean.frequency_accuracy) }}</td>
+        <td>{{ '%.3f'|format(eval_data.nlp_clean.duration_accuracy) }}</td>
+      </tr>
+      {% if eval_data.nlp_ocr_v2 %}
+      <tr>
+        <td><strong>End-to-End OCR (v2, val+test)</strong></td>
+        <td>{{ '%.3f'|format(eval_data.nlp_ocr_v2.medicine_precision) }}</td>
+        <td>{{ '%.3f'|format(eval_data.nlp_ocr_v2.medicine_recall) }}</td>
+        <td><strong>{{ '%.3f'|format(eval_data.nlp_ocr_v2.medicine_f1) }}</strong></td>
+        <td>{{ '%.3f'|format(eval_data.nlp_ocr_v2.dosage_accuracy) }}</td>
+        <td>{{ '%.3f'|format(eval_data.nlp_ocr_v2.frequency_accuracy) }}</td>
+        <td>{{ '%.3f'|format(eval_data.nlp_ocr_v2.duration_accuracy) }}</td>
+      </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+{% if eval_data.confidence_flagging %}
+<div class="card">
+  <h2 class="card-title" style="margin-bottom:10px;">3. Confidence-Based Error Detection &amp; Completeness</h2>
+  <table>
+    <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>OCR Mean Confidence ↔ Error Correlation (Pearson r)</td><td><code>{{ eval_data.confidence_flagging.conf_cer_correlation }}</code></td></tr>
+      <tr><td>Low-Confidence Lines Flagged (&lt; 0.65)</td><td>{{ eval_data.confidence_flagging.flagged_low_conf_lines }} / {{ eval_data.confidence_flagging.total_lines }} ({{ eval_data.confidence_flagging.flagged_pct }}%)</td></tr>
+      <tr><td>Mean Prescription Completeness (Transcriptions)</td><td>{{ eval_data.completeness.mean_score_clean }}%</td></tr>
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+{% if ft_data %}
+<div class="card">
+  <h2 class="card-title" style="margin-bottom:10px;">4. TrOCR Fine-Tuning Feasibility Log</h2>
+  <p class="small muted">
+    Device: <code>{{ ft_data.device }}</code> · Trainable Params: <code>{{ '{:,}'.format(ft_data.trainable_params) }} / {{ '{:,}'.format(ft_data.total_params) }}</code> ·
+    Baseline Val CER: <strong>{{ ft_data.baseline_val.cer if ft_data.baseline_val else '—' }}</strong> ·
+    Best Val CER: <strong>{{ ft_data.best_val_cer }}</strong> ·
+    Active Checkpoint: <code>{{ 'trocr_finetuned' if ft_data.improved else 'microsoft/trocr-base-handwritten (default)' }}</code>
+  </p>
+  {% if ft_data.history %}
+    <table>
+      <thead><tr><th>Epoch</th><th>Train Loss</th><th>Val CER</th><th>Val WER</th><th>Elapsed (s)</th></tr></thead>
+      <tbody>
+        {% for h in ft_data.history %}
+          <tr><td>{{ h.epoch }}</td><td>{{ h.train_loss if h.train_loss is not none else '—' }}</td><td>{{ h.cer }}</td><td>{{ h.wer }}</td><td>{{ h.elapsed_sec }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+</div>
+{% endif %}
+
+{% if mode_cmp %}
+<div class="card">
+  <h2 class="card-title" style="margin-bottom:10px;">5. Preprocessing Mode Comparison (Existing Baseline Experiment)</h2>
+  <pre class="report-box">{{ mode_cmp }}</pre>
+</div>
+{% endif %}
+{% endblock %}

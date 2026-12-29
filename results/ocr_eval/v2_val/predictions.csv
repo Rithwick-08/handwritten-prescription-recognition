@@ -1,0 +1,186 @@
+image_id,split,line,x,y,w,h,text,conf_mean,conf_min
+rx_003,val,1,8,0,332,82,0 0,0.506,0.2051
+rx_003,val,2,6,52,373,123,0 1,0.5109,0.2079
+rx_003,val,3,9,142,177,78,by-formerly .,0.554,0.1343
+rx_003,val,4,6,225,111,36,spresso,0.3942,0.1028
+rx_003,val,5,149,184,251,77,7 March,0.4675,0.1611
+rx_023,val,1,10,0,87,19,2th.,0.3738,0.2077
+rx_023,val,2,236,22,165,34,qualerie's x week,0.47,0.1444
+rx_023,val,3,220,51,112,21,pain-Abolomen .,0.5769,0.1775
+rx_023,val,4,230,74,174,29,used on good intake,0.5429,0.2373
+rx_023,val,5,0,110,40,50,36,0.687,0.5596
+rx_023,val,6,236,113,202,47,Headache X B.dogs,0.6296,0.4789
+rx_023,val,7,190,192,394,52,"T. Ran""Ridere 150mg. 3/3 X.5 days",0.5702,0.1607
+rx_023,val,8,192,230,410,58,T. Paracetamol 500mg TS.S.S. 5. Days,0.7114,0.2506
+rx_023,val,9,490,292,96,64,always .,0.8672,0.7413
+rx_025,val,1,23,15,55,45,t,0.5813,0.2282
+rx_025,val,2,26,68,318,36,""" Fordevelopment ,",0.4931,0.0543
+rx_025,val,3,16,84,364,128,0 1,0.5004,0.3177
+rx_025,val,4,26,190,348,54,""" The Washington Republicans were mistaken",0.292,0.0446
+rx_025,val,5,28,234,336,31,""" Philip's Duchess directed swimming",0.5403,0.1549
+rx_025,val,6,28,258,338,30,""" intervening tables . """,0.575,0.051
+rx_025,val,7,58,285,76,22,meidemingham 18 :,0.2687,0.1138
+rx_026,val,1,114,25,227,18,medical center hospital,0.9225,0.7512
+rx_026,val,2,354,44,68,15,phagraphic,0.2716,0.1153
+rx_026,val,3,44,64,190,22,for-blaggery-farmons .,0.5267,0.1654
+rx_026,val,4,42,80,210,34,"address "" prominence against",0.2799,0.0535
+rx_026,val,5,298,91,104,25,quarter-,0.2503,0.1036
+rx_026,val,6,124,108,246,24,Zendil zoning # 4.12'0-,0.6902,0.243
+rx_026,val,7,34,120,346,78,0/ 550,0.4114,0.1845
+rx_026,val,8,40,181,338,58,"which it might be so , a patronist",0.28,0.0666
+rx_026,val,9,1,234,89,22,spokane,0.3648,0.068
+rx_026,val,10,213,255,47,14,dream,0.4022,0.1084
+rx_026,val,11,0,250,74,42,"0,",0.6365,0.3321
+rx_038,val,1,13,0,1675,400,It's a,0.5833,0.3771
+rx_038,val,2,605,345,664,102,Doctor Prescription 2000,0.7672,0.0963
+rx_038,val,3,2,597,1659,403,to be a member of the,0.4679,0.0676
+rx_038,val,4,0,858,1431,394,ITV.,0.4066,0.1049
+rx_038,val,5,0,1174,1437,252,# being being a business . because it would be,0.3775,0.0398
+rx_038,val,6,0,1244,1647,572,""" Only",0.0657,0.0335
+rx_038,val,7,1308,1743,307,269,spoken,0.421,0.2771
+rx_038,val,8,249,1807,391,263,BIF.F13S,0.6619,0.1749
+rx_038,val,9,0,2225,1219,175,2 Cancer care at affordable cost,0.7016,0.2935
+rx_039,val,1,46,10,158,16,MRG.000000 via NRG.,0.2903,0.0298
+rx_039,val,2,56,54,98,14,spoken and other,0.1701,0.0545
+rx_039,val,3,4,64,178,34,the Service in the,0.1545,0.0912
+rx_039,val,4,15,92,231,42,""" Briefs were able to",0.3563,0.0461
+rx_039,val,5,0,114,253,70,0 1,0.6592,0.4826
+rx_051,val,1,27,0,658,94,# some of small places .,0.3866,0.0521
+rx_051,val,2,140,50,308,72,# more even # activities,0.4292,0.1228
+rx_051,val,3,170,122,333,42,of the Chinese pair is nine stages,0.5688,0.2844
+rx_051,val,4,175,152,334,50,""" And mission . A large since sedays",0.6068,0.0942
+rx_051,val,5,116,182,354,82,# special election to the Spanish Congress,0.253,0.0559
+rx_051,val,6,99,272,307,74,Miss Barbara Oregon Insulari,0.3919,0.1926
+rx_051,val,7,110,340,102,34,snack,0.3373,0.1684
+rx_051,val,8,88,386,358,63,the # - - also rose - it middle-magicin-,0.4568,0.0904
+rx_051,val,9,276,432,193,50,left-middle-media-class,0.7771,0.4638
+rx_051,val,10,144,467,488,91,"arrague - "" was even a main championship .",0.3587,0.1035
+rx_051,val,11,306,512,318,64,to be confused with the,0.2797,0.0376
+rx_051,val,12,21,524,591,92,a member of the Victorian Post-technicalist,0.5099,0.2598
+rx_051,val,13,22,584,378,70,as epidemiology of significance theory,0.4965,0.0434
+rx_051,val,14,15,636,265,53,( Springer integral projects,0.3201,0.143
+rx_051,val,15,5,678,371,120,the championship between terms ? 1/,0.2156,0.052
+rx_051,val,16,12,764,298,62,"way # # "" # # # #",0.1821,0.0709
+rx_051,val,17,366,798,290,24,0 00000005000,0.2782,0.0695
+rx_051,val,18,386,787,270,21,MR. KR.ONO Institute of Medical Sciences Limited,0.7378,0.1654
+rx_051,val,19,0,797,685,118,Personal tools,0.5225,0.1014
+rx_056,val,1,132,24,305,25,medical center hospital,0.9248,0.7598
+rx_056,val,2,17,55,121,15,"500,000W 4th Street",0.6733,0.3198
+rx_056,val,3,246,56,78,13,odessa Texas,0.7262,0.5524
+rx_056,val,4,456,55,64,14,phytochemistry,0.3661,0.1287
+rx_056,val,5,36,78,258,32,for Vaughan Cannon .,0.6571,0.1485
+rx_056,val,6,35,104,280,38,"address "" women's agencies",0.3322,0.0537
+rx_056,val,7,382,116,137,23,date Glasgow .,0.6979,0.1947
+rx_056,val,8,146,140,333,34,Sendil zone . A 120-,0.6542,0.2163
+rx_056,val,9,24,157,466,107,4 References and,0.4118,0.1164
+rx_056,val,10,30,241,460,79,more . Humanities #,0.2848,0.0621
+rx_056,val,11,68,316,164,13,product selection permitted,0.8827,0.6511
+rx_056,val,12,361,316,111,14,dispense as written,0.8856,0.6323
+rx_056,val,13,269,344,63,16,dreamed,0.5917,0.1266
+rx_056,val,14,467,369,49,13,1488.70,0.7654,0.3132
+rx_076,val,1,0,0,290,64,' Metadata long,0.669,0.4471
+rx_076,val,2,0,50,285,58,Hiero ( one hundred,0.4818,0.1052
+rx_076,val,3,0,83,291,88,titselfries is being done .,0.4177,0.0982
+rx_085,val,1,282,0,492,154,0-,0.6213,0.4122
+rx_085,val,2,936,91,470,71,Order date : 20-Jan.2020 5.07 PM,0.8519,0.4591
+rx_085,val,3,250,273,597,123,"7,",0.3164,0.1788
+rx_085,val,4,997,252,608,141,"0,000",0.6133,0.1631
+rx_085,val,5,248,364,764,141,to obtain,0.1817,0.0995
+rx_085,val,6,235,522,765,92,ARNA. B.759 overlap,0.4238,0.1379
+rx_085,val,7,1178,396,622,285,"# 180,000",0.2178,0.1036
+rx_085,val,8,230,593,790,87,patients name . Mrs. Allenck . Aixit,0.7239,0.235
+rx_085,val,9,218,637,1454,119,2 1 .,0.2544,0.0689
+rx_085,val,10,676,740,434,46,prescription slip,0.997,0.9907
+rx_085,val,11,1632,663,168,182,wilt,0.2499,0.0368
+rx_085,val,12,1683,795,117,227,12,0.7846,0.5779
+rx_085,val,13,595,1050,810,155,Carcinoma Left Brent,0.8245,0.4743
+rx_085,val,14,1204,1176,383,114,city-promo,0.5046,0.1572
+rx_085,val,15,465,1334,151,95,plan .,0.9213,0.8379
+rx_085,val,16,498,1466,1133,137,I- Neo-adjuvant chemotherapy,0.705,0.2243
+rx_085,val,17,692,1537,751,248,followed by reassessment,0.8703,0.5213
+rx_085,val,18,744,1736,813,205,for Surgery's adj.r.,0.6954,0.174
+rx_085,val,19,1328,2116,211,138,p'tormal,0.3921,0.1097
+rx_085,val,20,279,2218,1312,159,Please take prior appointment for next visit,0.9001,0.436
+rx_089,val,1,124,20,305,25,medical center hospital,0.9339,0.8144
+rx_089,val,2,239,50,77,14,odessa Texas,0.7436,0.606
+rx_089,val,3,448,52,64,14,phiggers .,0.5699,0.3121
+rx_089,val,4,28,72,258,30,for Jacques Cannon .,0.6946,0.192
+rx_089,val,5,372,88,31,14,age,0.8378,0.6759
+rx_089,val,6,26,96,284,40,"address "" prominence in",0.4758,0.0939
+rx_089,val,7,372,111,138,23,bareefezick,0.6591,0.4421
+rx_089,val,8,351,129,149,37,"4,172",0.4291,0.1299
+rx_089,val,9,137,134,333,32,Zendil zone 4120-,0.7896,0.3872
+rx_089,val,10,16,150,465,102,0/ 550,0.4432,0.1579
+rx_089,val,11,24,230,454,79,until Huntingtonshire's opposition,0.3448,0.0725
+rx_089,val,12,58,304,164,13,product selection permitted,0.9426,0.8429
+rx_089,val,13,349,305,112,14,dispense as written,0.875,0.7315
+rx_089,val,14,258,332,63,18,dreamed,0.6271,0.303
+rx_104,val,1,496,0,68,23,glouse .,0.4884,0.1739
+rx_104,val,2,494,9,210,49,0 ),0.6535,0.3657
+rx_104,val,3,21,36,699,140,common announcement to the COVID 19-M.C.P.P.,0.4368,0.0898
+rx_104,val,4,112,160,420,58,ICT. Temporal bone - precision,0.5969,0.0499
+rx_104,val,5,286,180,249,59,to represent the,0.364,0.0996
+rx_104,val,6,338,222,386,40,somersed MARTAID 2200000,0.432,0.0249
+rx_104,val,7,342,263,136,33,associate Contract,0.5935,0.2716
+rx_104,val,8,0,280,122,110,1.,0.6281,0.1496
+rx_104,val,9,467,262,283,173,""" Documental",0.5506,0.2631
+rx_104,val,10,188,416,94,19,day of the,0.2004,0.0443
+rx_105,val,1,131,62,354,66,CD 12,0.617,0.0661
+rx_105,val,2,687,78,178,20,Dr. Raj Kamal Agarwal,0.9933,0.9516
+rx_105,val,3,175,118,327,54,"0,",0.5066,0.2349
+rx_105,val,4,662,92,211,83,0 0,0.6818,0.4984
+rx_105,val,5,262,232,498,46,to whom it may concern,0.9741,0.8726
+rx_105,val,6,142,295,717,60,"As per 1CMK guideline , the contacts of",0.8549,0.3871
+rx_105,val,7,116,340,729,64,"cavasive cases should be put on HOME """,0.7391,0.2295
+rx_105,val,8,116,386,616,78,psociation even with mild symptoms,0.7702,0.2031
+rx_105,val,9,125,449,734,57,It is advised that everybody takes these,0.981,0.9208
+rx_105,val,10,99,483,796,133,a member of the Massachusetts Senate of Representatives and the,0.3967,0.0877
+rx_105,val,11,108,612,88,41,mask,0.9926,0.9862
+rx_105,val,12,120,651,793,105,This hydroxy chlorosine young once a week,0.7048,0.2547
+rx_105,val,13,119,714,710,142,"to obtain a replacement and once , although they",0.1941,0.0501
+rx_105,val,14,170,827,547,63,""" In case of fever .",0.7792,0.3927
+rx_105,val,15,121,874,702,73,"a. The Crocin ( Calpol being , so",0.4922,0.161
+rx_105,val,16,118,917,744,180,to provide,0.2768,0.0878
+rx_105,val,17,81,1057,871,151,0 0,0.5541,0.3782
+rx_105,val,18,867,1210,69,70,7,0.9264,0.8944
+rx_124,val,1,0,0,1482,437,to,0.1958,0.0405
+rx_124,val,2,0,339,286,69,to,0.1508,0.1444
+rx_124,val,3,1396,308,124,145,topping,0.3701,0.0848
+rx_124,val,4,18,376,210,98,appreciations,0.4554,0.336
+rx_124,val,5,402,366,583,170,December 28,0.5497,0.1903
+rx_124,val,6,76,469,210,77,height-weight,0.6862,0.2985
+rx_124,val,7,1144,417,380,155,#,0.1036,0.0903
+rx_124,val,8,720,511,254,65,BRID Pulseroxyge,0.5404,0.1617
+rx_124,val,9,1398,541,122,98,topping,0.4724,0.1327
+rx_124,val,10,1402,616,118,82,to,0.1923,0.1674
+rx_124,val,11,462,650,171,102,mbc.,0.8374,0.4611
+rx_124,val,12,1402,676,123,101,1,0.2081,0.0879
+rx_124,val,13,0,722,685,170,""" clinical examination : ( 815 1. 3 )",0.7445,0.2463
+rx_124,val,14,245,839,602,137,( Bone ( Kung Island .,0.6007,0.073
+rx_124,val,15,210,1017,435,84,25 Echo-m.,0.6378,0.3405
+rx_124,val,16,69,1184,570,94,Medicine prescribed : Plan ) -,0.8441,0.472
+rx_124,val,17,1083,1177,223,157,acklin .,0.7612,0.3523
+rx_124,val,18,382,1264,354,103,- Griffiths .,0.7105,0.3261
+rx_124,val,19,349,1304,835,149,-Ivingtegraith - out at D.C.BC,0.4539,0.0678
+rx_124,val,20,492,1421,1023,102,""" Lizo ) "" ... . Drive ( ( BAND our",0.5074,0.0865
+rx_124,val,21,1084,1537,176,74,poleter,0.5774,0.3171
+rx_124,val,22,64,1610,670,102,Advice Prescribed : Ask on DNB.,0.635,0.1712
+rx_124,val,23,936,1654,645,99,"( 3 ) RIS our 3/3 1/2 ) , ( CBE.",0.6297,0.1698
+rx_124,val,24,318,1708,334,68,-fannying-tds .,0.6692,0.1536
+rx_124,val,25,1180,1735,196,104,forcz,0.6182,0.3878
+rx_124,val,26,0,1753,900,171,"# millions up date : - ( ( RECREATING , BD.D2-DAY .",0.5344,0.1535
+rx_124,val,27,53,1858,1486,210,""" Where you have it got into a",0.1755,0.047
+rx_124,val,28,84,2031,1354,95,MD Internal Medicine ) DIM Medical Analysis ( NATIONAL ONLINE,0.5545,0.0705
+rx_124,val,29,1017,2094,409,168,0 0,0.504,0.0929
+rx_124,val,30,394,2315,1203,85,#,0.1952,0.1843
+rx_127,val,1,0,0,108,15,""" Arlington on Monday center",0.6497,0.1645
+rx_127,val,2,3,12,160,17,1902 03,0.1824,0.0687
+rx_127,val,3,2,26,144,25,m Barrison ( Cassandra,0.3668,0.0753
+rx_127,val,4,127,48,48,14,small-,0.2631,0.1412
+rx_127,val,5,63,73,102,40,exycoming,0.5591,0.2942
+rx_127,val,6,50,104,78,30,", stops",0.4112,0.179
+rx_127,val,7,32,123,133,40,""" "" Idaho Pa""rippen",0.3814,0.1807
+rx_127,val,8,6,152,162,34,of companies,0.3255,0.1473
+rx_127,val,9,4,174,176,42,Robert Kennes,0.6577,0.331
+rx_127,val,10,8,209,170,13,performance between the U.S. course,0.3367,0.0496
+rx_127,val,11,8,218,94,20,marketable,0.3688,0.1458

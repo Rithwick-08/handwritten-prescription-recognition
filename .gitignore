@@ -19,3 +19,6 @@ backups/
 
 # Raw prescription data
 data/
+
+# Local prescription evaluation output
+results/final_evaluation/sample_rx_023.json

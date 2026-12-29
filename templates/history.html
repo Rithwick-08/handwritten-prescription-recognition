@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Prescription History — RxVerify{% endblock %}
+
+{% block content %}
+<div class="card-header">
+  <div>
+    <h1 style="margin:0; font-size:1.45rem;">Processed Prescriptions History</h1>
+    <div class="muted small">Open any record to inspect detections, edit corrections, or export verified reports.</div>
+  </div>
+  <a href="{{ url_for('index') }}" class="btn btn-primary btn-sm">+ Upload New Prescription</a>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Prescription</th>
+          <th>Model / Config</th>
+          <th>Medicines</th>
+          <th>OCR Conf</th>
+          <th>Completeness</th>
+          <th>Review Status</th>
+          <th>Created</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in prescriptions %}
+          <tr>
+            <td>
+              <a href="{{ url_for('view_result', rx_uid=p.rx_uid) }}" style="font-weight:700; color:var(--teal-dark); text-decoration:none;">
+                {{ p.filename }}
+              </a>
+              <div class="small muted"><code>{{ p.rx_uid }}</code></div>
+            </td>
+            <td class="small muted">{{ p.preprocess_mode }} / {{ p.seg_version }}</td>
+            <td class="small">
+              <strong>{{ p.item_count }}</strong> total ·
+              <span style="color:var(--emerald);">{{ p.verified_count }} verified</span>
+              {% if p.flagged_count %} · <span style="color:var(--red);">{{ p.flagged_count }} flagged</span>{% endif %}
+            </td>
+            <td>{{ '%.2f'|format(p.mean_ocr_confidence) }}</td>
+            <td>
+              <span class="badge {% if p.completeness_status == 'COMPLETE' %}badge-green{% elif p.completeness_status == 'PARTIALLY COMPLETE' %}badge-amber{% else %}badge-red{% endif %}">
+                {{ '%.0f'|format(p.completeness_score) }}% · {{ p.completeness_status }}
+              </span>
+            </td>
+            <td>
+              <span class="badge {% if p.review_status == 'verified' %}badge-green{% else %}badge-amber{% endif %}">
+                {{ 'VERIFIED' if p.review_status == 'verified' else 'PENDING' }}
+              </span>
+            </td>
+            <td class="small muted">{{ p.created_at }}</td>
+            <td style="white-space:nowrap;">
+              <a href="{{ url_for('view_result', rx_uid=p.rx_uid) }}" class="btn btn-secondary btn-sm">Open</a>
+              <form method="post" action="{{ url_for('delete_rx', rx_uid=p.rx_uid) }}" style="display:inline;" onsubmit="return confirm('Delete this prescription record?');">
+                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="8" class="muted" style="text-align:center; padding:26px;">No prescriptions processed yet. <a href="{{ url_for('index') }}">Upload your first prescription →</a></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

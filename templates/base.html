@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}RxVerify — Handwritten Prescription Recognition &amp; Verification{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar no-print">
+    <a class="brand" href="{{ url_for('index') }}">
+      <span class="brand-badge">Rx</span>
+      <span>RxVerify System</span>
+    </a>
+    <nav class="nav-links">
+      <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">Upload Rx</a>
+      <a href="{{ url_for('history') }}" class="{% if request.endpoint in ('history', 'view_result') %}active{% endif %}">History</a>
+      <a href="{{ url_for('medicines') }}" class="{% if request.endpoint == 'medicines' %}active{% endif %}">Medicine DB</a>
+      <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">Evaluation</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <div style="font-weight:700; font-size:1.05rem;">Analyzing prescription…</div>
+      <div class="muted small" style="margin-top:4px;">Running preprocessing, line segmentation, TrOCR, NLP extraction &amp; DB verification.</div>
+    </div>
+  </div>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

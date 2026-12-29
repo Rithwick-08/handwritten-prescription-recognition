@@ -1,0 +1,345 @@
+{% extends "base.html" %}
+{% block title %}Result {{ rx.rx_uid }} — RxVerify{% endblock %}
+
+{% block content %}
+<div class="card-header" style="margin-bottom:14px;">
+  <div>
+    <h1 style="margin:0; font-size:1.38rem;">Prescription Review: {{ rx.filename }}</h1>
+    <div class="muted small">
+      ID: <code>{{ rx.rx_uid }}</code> · Model: <code>{{ rx.ocr_model }}</code> ·
+      Preprocess: <code>{{ rx.preprocess_mode }}</code> · Seg: <code>{{ rx.seg_version }}</code> ·
+      Mean OCR Conf: <strong>{{ '%.2f'|format(rx.mean_ocr_confidence) }}</strong>
+    </div>
+  </div>
+  <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+    <a class="btn btn-secondary btn-sm" href="{{ url_for('api_export', rx_uid=rx.rx_uid, fmt='json') }}">Export JSON</a>
+    <a class="btn btn-secondary btn-sm" href="{{ url_for('api_export', rx_uid=rx.rx_uid, fmt='csv') }}">Export CSV</a>
+    <button class="btn btn-secondary btn-sm" onclick="window.print()">Print Report</button>
+    <span class="badge {% if rx.review_status == 'verified' %}badge-green{% else %}badge-amber{% endif %}" style="padding:7px 12px;">
+      {{ 'VERIFIED BY REVIEWER' if rx.review_status == 'verified' else 'PENDING REVIEW' }}
+    </span>
+  </div>
+</div>
+
+<!-- Completeness Banner -->
+{% set comp = rx.completeness %}
+{% set c_color = '#15803d' if comp.status == 'COMPLETE' else ('#b45309' if comp.status == 'PARTIALLY COMPLETE' else '#b91c1c') %}
+<div class="card">
+  <div class="card-header" style="margin-bottom:6px;">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <h2 class="card-title">Prescription Completeness Check</h2>
+      <span class="badge {% if comp.status == 'COMPLETE' %}badge-green{% elif comp.status == 'PARTIALLY COMPLETE' %}badge-amber{% else %}badge-red{% endif %}">
+        {{ comp.status }} — {{ '%.0f'|format(comp.score) }}%
+      </span>
+    </div>
+    <div class="small muted">
+      Total: <strong>{{ comp.summary.total_medicines if comp.summary else rx["items"]|length }}</strong> ·
+      Verified: <strong style="color:var(--emerald);">{{ comp.summary.verified if comp.summary else 0 }}</strong> ·
+      Review: <strong style="color:var(--amber);">{{ comp.summary.needs_review if comp.summary else 0 }}</strong> ·
+      Flagged: <strong style="color:var(--red);">{{ comp.summary.high_risk if comp.summary else 0 }}</strong>
+    </div>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="compBar" style="width: {{ comp.score }}%; background: {{ c_color }};"></div>
+  </div>
+  <div class="checklist" id="compChecklist">
+    {% for ch in comp.checks %}
+      <div class="check-item {% if ch.passed %}check-ok{% else %}check-miss{% endif %}">
+        <span>{{ '✓' if ch.passed else '!' }}</span>
+        <span>{{ ch.label }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="result-grid">
+  <!-- Left: Image + OCR Inspector -->
+  <div>
+    <div class="card rx-viewer">
+      <div class="card-header">
+        <h2 class="card-title">Prescription Image</h2>
+        <div class="no-print" style="display:flex; gap:6px;">
+          <button class="btn btn-secondary btn-sm" type="button" onclick="setImg('annotated')">Detected Lines</button>
+          <button class="btn btn-secondary btn-sm" type="button" onclick="setImg('original')">Original</button>
+        </div>
+      </div>
+      <img id="rxImg" src="{{ url_for('media_annotated', rx_uid=rx.rx_uid) }}" alt="Prescription">
+      <div class="small muted" style="margin-top:8px; display:flex; gap:12px; flex-wrap:wrap;">
+        <span><span class="badge badge-green">Green</span> High OCR conf (≥0.72)</span>
+        <span><span class="badge badge-amber">Amber</span> Moderate (0.50–0.72)</span>
+        <span><span class="badge badge-red">Red</span> Low (&lt;0.50)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Detected OCR Lines ({{ rx.ocr_lines|length }})</h2>
+      </div>
+      <div style="max-height:300px; overflow-y:auto; border:1px solid var(--border); border-radius:8px;">
+        {% for ln in rx.ocr_lines %}
+          <div class="ocr-line-row">
+            <span class="badge badge-gray">#{{ ln.line }}</span>
+            <span>{{ ln.text or '(empty)' }}</span>
+            <span class="badge {% if ln.conf_mean >= 0.72 %}badge-green{% elif ln.conf_mean >= 0.50 %}badge-amber{% else %}badge-red{% endif %}" style="text-align:center;">
+              {{ '%.2f'|format(ln.conf_mean) }}
+            </span>
+          </div>
+        {% else %}
+          <div style="padding:12px;" class="muted small">No lines detected.</div>
+        {% endfor %}
+      </div>
+
+      <div style="margin-top:14px;" class="no-print">
+        <label class="field-label" for="rawOcrBox">Editable Raw OCR Text (re-run NLP extraction after manual fixes)</label>
+        <textarea id="rawOcrBox" rows="6">{{ rx.raw_ocr_text }}</textarea>
+        <button class="btn btn-secondary btn-sm" style="margin-top:8px;" type="button" onclick="reextractFromOcr()">
+          ↻ Re-extract Medicines from Edited OCR
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Editable Verified Medicines Table -->
+  <div>
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Extracted &amp; Verified Medicines</h2>
+          <div class="small muted">Edit any uncertain field directly, pick a database suggestion, or add missed medicines.</div>
+        </div>
+        <div class="no-print" style="display:flex; gap:8px;">
+          <button class="btn btn-secondary btn-sm" type="button" onclick="addRow()">+ Add Medicine</button>
+          <button class="btn btn-primary btn-sm" type="button" onclick="saveCorrections()">✓ Save Verified Prescription</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="medsTable">
+          <thead>
+            <tr>
+              <th style="min-width:190px;">Medicine Name &amp; DB Match</th>
+              <th style="width:95px;">Dosage</th>
+              <th style="width:115px;">Frequency</th>
+              <th style="width:95px;">Duration</th>
+              <th style="min-width:140px;">Status &amp; Flags</th>
+              <th class="no-print" style="width:46px;"></th>
+            </tr>
+          </thead>
+          <tbody id="medsBody">
+            {% for it in rx["items"] %}
+              <tr data-id="{{ it.id }}" data-orig="{{ it.original_medicine }}" data-src="{{ it.source_line }}" data-ocr="{{ it.ocr_confidence }}" data-line="{{ it.line_number }}">
+                <td>
+                  <input type="text" class="f-med" value="{{ it.medicine_name }}" list="medSuggestions" oninput="verifyRow(this)">
+                  <div class="small db-info" style="margin-top:4px;">
+                    {% if it.match_status == 'VERIFIED' %}
+                      <span class="badge badge-green">DB: {{ it.matched_name }} ({{ '%.0f'|format(it.match_score) }}%)</span>
+                    {% elif it.match_status == 'NEEDS_REVIEW' %}
+                      <span class="badge badge-amber">Suggest: {{ it.matched_name }} ({{ '%.0f'|format(it.match_score) }}%)</span>
+                    {% else %}
+                      <span class="badge badge-red">Unverified ({{ '%.0f'|format(it.match_score) }}%)</span>
+                    {% endif %}
+                    {% if it.candidates and it.match_status != 'VERIFIED' %}
+                      <div class="no-print" style="margin-top:3px;">
+                        {% for c in it.candidates[:2] %}
+                          <button type="button" class="btn btn-secondary btn-sm" style="padding:2px 6px; font-size:0.72rem; margin:2px 2px 0 0;"
+                                  onclick="applySuggestion(this, '{{ c.brand_name|e }}')">
+                            Use {{ c.brand_name }} ({{ '%.0f'|format(c.score) }}%)
+                          </button>
+                        {% endfor %}
+                      </div>
+                    {% endif %}
+                  </div>
+                </td>
+                <td><input type="text" class="f-dose" value="{{ it.dosage }}" placeholder="e.g. 500mg"></td>
+                <td>
+                  <input type="text" class="f-freq" value="{{ it.frequency }}" placeholder="e.g. 1-0-1">
+                  {% if it.frequency_meaning %}
+                    <div class="small muted" style="font-size:0.74rem; margin-top:2px;">{{ it.frequency_meaning }}</div>
+                  {% endif %}
+                </td>
+                <td><input type="text" class="f-dur" value="{{ it.duration }}" placeholder="e.g. 5 days"></td>
+                <td>
+                  <span class="badge {% if it.risk_level == 'LOW' %}badge-green{% elif it.risk_level == 'MEDIUM' %}badge-amber{% else %}badge-red{% endif %}">
+                    {{ it.risk_level }} RISK
+                  </span>
+                  <div class="small muted" style="font-size:0.74rem; margin-top:2px;">
+                    OCR {{ '%.2f'|format(it.ocr_confidence) }} · Overall {{ '%.0f'|format(it.overall_confidence * 100) }}%
+                    {% if it.manually_corrected %}<span class="badge badge-teal" style="margin-left:3px;">Edited</span>{% endif %}
+                  </div>
+                  {% if it.flags %}
+                    <ul class="flag-list">
+                      {% for fl in it.flags %}<li>{{ fl }}</li>{% endfor %}
+                    </ul>
+                  {% endif %}
+                </td>
+                <td class="no-print">
+                  <button type="button" class="btn btn-danger btn-sm" title="Remove row" onclick="this.closest('tr').remove()">×</button>
+                </td>
+              </tr>
+            {% else %}
+              <tr id="emptyRow">
+                <td colspan="6" class="muted" style="text-align:center; padding:22px;">
+                  No medicines were automatically extracted. Check the OCR lines on the left, edit them and re-extract, or click <strong>+ Add Medicine</strong>.
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:14px;">
+        <label class="field-label" for="reviewerNotes">Reviewer / Pharmacist Notes</label>
+        <textarea id="reviewerNotes" rows="2" placeholder="Optional clinical or manual verification notes…">{{ rx.reviewer_notes }}</textarea>
+      </div>
+
+      <div id="saveStatus" class="small" style="margin-top:10px; font-weight:600;"></div>
+    </div>
+
+    {% if rx.audit_log %}
+    <div class="card">
+      <h2 class="card-title" style="margin-bottom:8px;">Manual Correction Audit Log</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Field</th><th>Original Value</th><th>Corrected Value</th><th>Timestamp</th></tr></thead>
+          <tbody>
+            {% for a in rx.audit_log[:12] %}
+              <tr>
+                <td><code>{{ a.field_name }}</code></td>
+                <td class="muted">{{ a.old_value or '—' }}</td>
+                <td><strong>{{ a.new_value or '—' }}</strong></td>
+                <td class="small muted">{{ a.corrected_at }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<datalist id="medSuggestions"></datalist>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const RX_UID = "{{ rx.rx_uid }}";
+const ANN_URL = "{{ url_for('media_annotated', rx_uid=rx.rx_uid) }}";
+const ORIG_URL = "{{ url_for('media_original', rx_uid=rx.rx_uid) }}";
+
+function setImg(kind) {
+  document.getElementById('rxImg').src = (kind === 'original') ? ORIG_URL : ANN_URL;
+}
+
+function applySuggestion(btn, name) {
+  const tr = btn.closest('tr');
+  const inp = tr.querySelector('.f-med');
+  inp.value = name;
+  verifyRow(inp);
+}
+
+let verifyTimers = new WeakMap();
+function verifyRow(input) {
+  if (verifyTimers.has(input)) clearTimeout(verifyTimers.get(input));
+  const timer = setTimeout(async () => {
+    const val = input.value.trim();
+    if (!val) return;
+    const resp = await fetch(`/api/medicines/verify?name=${encodeURIComponent(val)}`);
+    const data = await resp.json();
+    const box = input.closest('td').querySelector('.db-info');
+    if (data.status === 'VERIFIED') {
+      box.innerHTML = `<span class="badge badge-green">DB: ${escapeHtml(data.matched_name)} (${Math.round(data.score)}%)</span>`;
+    } else if (data.status === 'NEEDS_REVIEW') {
+      box.innerHTML = `<span class="badge badge-amber">Suggest: ${escapeHtml(data.matched_name)} (${Math.round(data.score)}%)</span>`;
+    } else {
+      box.innerHTML = `<span class="badge badge-red">Unverified (${Math.round(data.score)}%)</span>`;
+    }
+    // Populate datalist autocomplete
+    const dl = document.getElementById('medSuggestions');
+    dl.innerHTML = (data.candidates || []).map(c => `<option value="${escapeHtml(c.brand_name)}">`).join('');
+  }, 240);
+  verifyTimers.set(input, timer);
+}
+
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function addRow(item = {}) {
+  const empty = document.getElementById('emptyRow');
+  if (empty) empty.remove();
+  const tbody = document.getElementById('medsBody');
+  const tr = document.createElement('tr');
+  tr.dataset.id = item.id || '';
+  tr.dataset.orig = item.original_medicine || item.medicine || '';
+  tr.dataset.src = item.source_line || '';
+  tr.dataset.ocr = item.ocr_confidence != null ? item.ocr_confidence : 0.9;
+  tr.dataset.line = item.line_number || 0;
+  tr.innerHTML = `
+    <td>
+      <input type="text" class="f-med" value="${escapeHtml(item.medicine || item.medicine_name || '')}" list="medSuggestions" placeholder="Medicine name" oninput="verifyRow(this)">
+      <div class="small db-info" style="margin-top:4px;"><span class="badge badge-gray">Type to verify…</span></div>
+    </td>
+    <td><input type="text" class="f-dose" value="${escapeHtml(item.dosage || '')}" placeholder="e.g. 500mg"></td>
+    <td><input type="text" class="f-freq" value="${escapeHtml(item.frequency || '')}" placeholder="e.g. 1-0-1"></td>
+    <td><input type="text" class="f-dur" value="${escapeHtml(item.duration || '')}" placeholder="e.g. 5 days"></td>
+    <td><span class="badge badge-teal">NEW / UNSAVED</span></td>
+    <td class="no-print"><button type="button" class="btn btn-danger btn-sm" onclick="this.closest('tr').remove()">×</button></td>
+  `;
+  tbody.appendChild(tr);
+  if (item.medicine) verifyRow(tr.querySelector('.f-med'));
+}
+
+async function reextractFromOcr() {
+  const text = document.getElementById('rawOcrBox').value;
+  const resp = await fetch(`/api/prescriptions/${RX_UID}/reextract`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({raw_ocr_text: text}),
+  });
+  const data = await resp.json();
+  if (!data.ok) return;
+  const tbody = document.getElementById('medsBody');
+  tbody.innerHTML = '';
+  if (!data.medicines.length) {
+    tbody.innerHTML = `<tr id="emptyRow"><td colspan="6" class="muted" style="text-align:center; padding:18px;">No medicines found in the edited text.</td></tr>`;
+  } else {
+    data.medicines.forEach(m => addRow(m));
+  }
+  document.getElementById('saveStatus').innerHTML = `<span style="color:var(--teal);">Re-extracted ${data.medicines.length} medicine(s). Click <strong>Save Verified Prescription</strong> to persist.</span>`;
+}
+
+async function saveCorrections() {
+  const rows = Array.from(document.querySelectorAll('#medsBody tr[data-ocr]'));
+  const items = rows.map(tr => ({
+    id: tr.dataset.id || null,
+    original_medicine: tr.dataset.orig || '',
+    medicine_name: tr.querySelector('.f-med').value.trim(),
+    dosage: tr.querySelector('.f-dose').value.trim(),
+    frequency: tr.querySelector('.f-freq').value.trim(),
+    duration: tr.querySelector('.f-dur').value.trim(),
+    source_line: tr.dataset.src || '',
+    ocr_confidence: parseFloat(tr.dataset.ocr || '1'),
+    line_number: parseInt(tr.dataset.line || '0', 10),
+  })).filter(x => x.medicine_name);
+
+  const st = document.getElementById('saveStatus');
+  st.textContent = 'Saving and re-verifying against medicine database…';
+  const resp = await fetch(`/api/prescriptions/${RX_UID}/save`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      items,
+      reviewer_notes: document.getElementById('reviewerNotes').value,
+      raw_ocr_text: document.getElementById('rawOcrBox').value,
+    }),
+  });
+  const data = await resp.json();
+  if (data.ok) {
+    window.location.reload();
+  } else {
+    st.innerHTML = `<span style="color:var(--red);">Save failed: ${escapeHtml(data.error || 'unknown error')}</span>`;
+  }
+}
+</script>
+{% endblock %}

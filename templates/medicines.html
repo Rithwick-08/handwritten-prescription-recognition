@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Medicine Database — RxVerify{% endblock %}
+
+{% block content %}
+<div class="card-header">
+  <div>
+    <h1 style="margin:0; font-size:1.45rem;">Custom Medicine Database</h1>
+    <div class="muted small">Showing <strong>{{ medicines|length }}</strong> of <strong>{{ total_count }}</strong> SQLite entries used for verification &amp; fuzzy matching.</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 class="card-title" style="margin-bottom:10px;">Add New Medicine</h2>
+  <form method="post" action="{{ url_for('medicines') }}">
+    <input type="hidden" name="action" value="add">
+    <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:10px;">
+      <div>
+        <label class="field-label">Brand / Primary Name *</label>
+        <input type="text" name="brand_name" required placeholder="e.g. Amoxyclav 625">
+      </div>
+      <div>
+        <label class="field-label">Generic Name</label>
+        <input type="text" name="generic_name" placeholder="e.g. Amoxicillin + Clavulanic Acid">
+      </div>
+      <div>
+        <label class="field-label">Dosage Form</label>
+        <input type="text" name="dosage_form" placeholder="Tablet / Syrup / Injection">
+      </div>
+      <div>
+        <label class="field-label">Common Strengths</label>
+        <input type="text" name="common_strengths" placeholder="e.g. 375mg; 625mg">
+      </div>
+      <div>
+        <label class="field-label">Category</label>
+        <input type="text" name="category" placeholder="e.g. Antibiotic">
+      </div>
+      <div>
+        <label class="field-label">Route</label>
+        <input type="text" name="route" placeholder="Oral / IV / Topical">
+      </div>
+      <div>
+        <label class="field-label">Aliases (semicolon separated)</label>
+        <input type="text" name="aliases" placeholder="e.g. Augmentin;Moxikind CV">
+      </div>
+      <div style="display:flex; align-items:end;">
+        <button type="submit" class="btn btn-primary" style="width:100%;">+ Add to Database</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <form method="get" action="{{ url_for('medicines') }}" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+    <input type="text" name="q" value="{{ q }}" placeholder="Search brand, generic, alias, or category…" style="max-width:340px;">
+    <select name="form" style="max-width:200px;">
+      <option value="">All Dosage Forms</option>
+      {% for f in forms %}
+        <option value="{{ f }}" {% if form_filter == f %}selected{% endif %}>{{ f }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-secondary">Filter</button>
+    {% if q or form_filter %}
+      <a href="{{ url_for('medicines') }}" class="btn btn-secondary">Reset</a>
+    {% endif %}
+  </form>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Brand Name</th>
+          <th>Generic Name</th>
+          <th>Form</th>
+          <th>Strengths</th>
+          <th>Category</th>
+          <th>Aliases</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in medicines %}
+          <tr>
+            <td><strong>{{ m.brand_name }}</strong></td>
+            <td>{{ m.generic_name }}</td>
+            <td><span class="badge badge-teal">{{ m.dosage_form or '—' }}</span></td>
+            <td class="small">{{ m.common_strengths or '—' }}</td>
+            <td class="small muted">{{ m.category or '—' }}</td>
+            <td class="small muted">{{ m.aliases or '—' }}</td>
+            <td>
+              <form method="post" action="{{ url_for('medicines') }}" onsubmit="return confirm('Delete {{ m.brand_name }}?');">
+                <input type="hidden" name="action" value="delete">
+                <input type="hidden" name="med_id" value="{{ m.id }}">
+                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="muted" style="text-align:center; padding:20px;">No medicines matched your filter.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
